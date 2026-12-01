@@ -1,6 +1,6 @@
 # OANDA — Top 5 προς έλεγχο
 
-**Δημιουργήθηκε:** 30/11/2026 23:30 (ώρα Ελλάδας)
+**Δημιουργήθηκε:** 01/12/2026 12:54 (ώρα Ελλάδας)
 
 **Υποψήφια:** 5 από 28 ζευγάρια
 
@@ -10,11 +10,11 @@
 
 | # | Ζευγάρι | Κατεύθυνση ελέγχου | Ranking /100 | W1 | D1 | H4 | H1 | EMA50 TV | ADX H4 | ADX H1 | Προηγούμενο H1 OANDA (Αθήνα) | OANDA update |
 |---:|---|---|---:|---|---|---|---|---|---:|---:|---|---|
-| 1 | **CHFJPY** | SHORT (WATCH ONLY) | 59.7 | SELL | STRONG SELL | SELL | STRONG SELL | 3/3 verified fields | 24.7 | 47.8 | 30/11 22:00 | RECENT |
-| 2 | **EURJPY** | SHORT (WATCH ONLY) | 58.7 | SELL | STRONG SELL | SELL | SELL | 3/3 verified fields | 20.8 | 37.8 | 30/11 22:00 | RECENT |
-| 3 | **NZDCAD** | SHORT (WATCH ONLY) | 57.1 | STRONG SELL | STRONG SELL | SELL | SELL | 3/3 verified fields | 30.1 | 35.0 | 30/11 22:00 | RECENT |
-| 4 | **EURCAD** | SHORT (WATCH ONLY) | 56.8 | SELL | STRONG SELL | SELL | SELL | 3/3 verified fields | 39.5 | 38.0 | 30/11 22:00 | RECENT |
-| 5 | **GBPCAD** | SHORT (WATCH ONLY) | 56.7 | SELL | SELL | SELL | SELL | 3/3 verified fields | 29.4 | 26.0 | 30/11 22:00 | RECENT |
+| 1 | **USDCHF** | LONG (WATCH ONLY) | 53.4 | BUY | STRONG BUY | BUY | NEUTRAL | 3/3 verified fields | 25.7 | 33.0 | 01/12 11:00 | RECENT |
+| 2 | **CADCHF** | LONG (WATCH ONLY) | 52.2 | BUY | BUY | BUY | BUY | 3/3 verified fields | 20.0 | 29.9 | 01/12 11:00 | RECENT |
+| 3 | **NZDUSD** | SHORT (WATCH ONLY) | 51.4 | SELL | SELL | SELL | NEUTRAL | 3/3 verified fields | 21.9 | 25.4 | 01/12 11:00 | RECENT |
+| 4 | **NZDCAD** | SHORT (WATCH ONLY) | 47.1 | STRONG SELL | SELL | SELL | NEUTRAL | 3/3 verified fields | 33.3 | 20.9 | 01/12 11:00 | RECENT |
+| 5 | **NZDJPY** | SHORT (WATCH ONLY) | 43.0 | SELL | SELL | SELL | NEUTRAL | 2/3 verified fields | 20.3 | 19.6 | 01/12 11:00 | RECENT |
 
 Η λίστα είναι υποψήφια για χειροκίνητο τελικό έλεγχο μόνο αυτών των γραφημάτων. Δεν προκύπτουν Entry/SL/TP χωρίς ανεξάρτητη επιβεβαίωση πραγματικών OHLC, BRC, spread και ειδήσεων.
 Κατά το Σαββατοκύριακο οι Forex ενδείξεις μπορεί να αντανακλούν το κλείσιμο της Παρασκευής.

@@ -3,11 +3,9 @@
   "top5": [
     "CADCHF",
     "NZDCAD",
-    "CHFJPY",
     "EURCAD",
-    "EURUSD"
+    "EURUSD",
+    "EURNZD"
   ],
-  "hot_new": [
-    "GBPCAD"
-  ]
+  "hot_new": []
 }
