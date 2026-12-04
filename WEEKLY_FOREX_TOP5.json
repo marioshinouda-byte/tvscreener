@@ -7,5 +7,9 @@
     "EURUSD",
     "CADJPY"
   ],
-  "hot_new": []
+  "hot_new": [
+    "GBPUSD",
+    "GBPCAD",
+    "AUDUSD"
+  ]
 }
