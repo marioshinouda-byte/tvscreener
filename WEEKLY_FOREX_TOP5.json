@@ -1,11 +1,11 @@
 {
   "week": "2026-W50",
   "top5": [
-    "AUDCAD",
     "CADCHF",
     "CADJPY",
-    "EURCAD",
-    "EURCHF"
+    "EURCHF",
+    "EURNZD",
+    "GBPAUD"
   ],
   "hot_new": []
 }
