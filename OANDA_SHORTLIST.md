@@ -1,6 +1,6 @@
 # OANDA — Top 5 προς έλεγχο
 
-**Δημιουργήθηκε:** 10/12/2026 08:53 (ώρα Ελλάδας)
+**Δημιουργήθηκε:** 11/12/2026 02:09 (ώρα Ελλάδας)
 
 **Υποψήφια:** 5 από 28 ζευγάρια
 
@@ -10,11 +10,11 @@
 
 | # | Ζευγάρι | Κατεύθυνση ελέγχου | Ranking /100 | W1 | D1 | H4 | H1 | EMA50 TV | ADX H4 | ADX H1 | Προηγούμενο H1 OANDA (Αθήνα) | OANDA update |
 |---:|---|---|---:|---|---|---|---|---|---:|---:|---|---|
-| 1 | **GBPAUD** | LONG (WATCH ONLY) | 60.8 | BUY | BUY | STRONG BUY | STRONG BUY | 3/3 verified fields | 31.5 | 28.5 | 10/12 07:00 | RECENT |
-| 2 | **EURAUD** | LONG (WATCH ONLY) | 60.2 | BUY | BUY | BUY | STRONG BUY | 3/3 verified fields | 36.7 | 30.9 | 10/12 07:00 | RECENT |
-| 3 | **AUDUSD** | SHORT (WATCH ONLY) | 55.3 | SELL | SELL | SELL | SELL | 3/3 verified fields | 27.5 | 31.0 | 10/12 07:00 | RECENT |
-| 4 | **EURNZD** | LONG (WATCH ONLY) | 54.7 | BUY | BUY | BUY | BUY | 3/3 verified fields | 23.5 | 18.7 | 10/12 07:00 | RECENT |
-| 5 | **GBPNZD** | LONG (WATCH ONLY) | 53.8 | BUY | BUY | BUY | BUY | 3/3 verified fields | 23.1 | 11.7 | 10/12 07:00 | RECENT |
+| 1 | **EURAUD** | LONG (WATCH ONLY) | 66.9 | BUY | STRONG BUY | STRONG BUY | BUY | 3/3 verified fields | 35.9 | 36.5 | 11/12 01:00 | RECENT |
+| 2 | **GBPAUD** | LONG (WATCH ONLY) | 62.7 | BUY | STRONG BUY | STRONG BUY | BUY | 3/3 verified fields | 33.6 | 31.2 | 11/12 01:00 | RECENT |
+| 3 | **AUDUSD** | SHORT (WATCH ONLY) | 59.2 | SELL | STRONG SELL | SELL | SELL | 3/3 verified fields | 33.1 | 53.0 | 11/12 01:00 | RECENT |
+| 4 | **USDCAD** | LONG (WATCH ONLY) | 59.2 | STRONG BUY | STRONG BUY | BUY | BUY | 3/3 verified fields | 30.1 | 59.9 | 11/12 01:00 | RECENT |
+| 5 | **AUDCAD** | SHORT (WATCH ONLY) | 58.1 | SELL | SELL | STRONG SELL | SELL | 3/3 verified fields | 24.3 | 39.5 | 11/12 01:00 | RECENT |
 
 Η λίστα είναι υποψήφια για χειροκίνητο τελικό έλεγχο μόνο αυτών των γραφημάτων. Δεν προκύπτουν Entry/SL/TP χωρίς ανεξάρτητη επιβεβαίωση πραγματικών OHLC, BRC, spread και ειδήσεων.
 Κατά το Σαββατοκύριακο οι Forex ενδείξεις μπορεί να αντανακλούν το κλείσιμο της Παρασκευής.
