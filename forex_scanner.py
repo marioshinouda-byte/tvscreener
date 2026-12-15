@@ -65,7 +65,7 @@ HOT_NEW_MIN_SCORE = 70.0
 H1_SWING_LEFT = 8
 H1_SWING_RIGHT = 8
 H1_SWING_PROMINENCE_ATR = 0.50
-BREAK_CLOSE_BUFFER_ATR = 0.05
+BREAK_CLOSE_BUFFER_ATR = 0.15
 
 # Independent, reversible mode for higher-timeframe reversal setups. Set
 # ENABLE_HTF_REVERSAL=false to disable it without touching the A+ trend model.
@@ -553,51 +553,64 @@ def fetch_candle_history(pair: str):
     return history
 
 
-def detect_structure(frame: pd.DataFrame, lookback: int = 30) -> str:
-    """
-    Market-structure proxy from completed candles.
-    Prefers the last two local swing highs and lows.
+def valid_structure_events(frame: pd.DataFrame, lookback: int = 120):
+    """External structure: a candidate swing is valid only after a close BOS.
+
+    A two-bar pivot is only an anchor, never evidence of a trend by itself.
+    Keep the protected swing until a closed candle breaks it. Two successive
+    same-direction BOS events with a strictly higher low/lower high are
+    required for BULL/BEAR; a first opposite break resets the trend to MIXED.
     """
     if frame is None or len(frame) < 9:
-        return "N/A"
-
+        return []
     data = frame.tail(lookback)
-    highs = data["High"].astype(float).tolist()
-    lows = data["Low"].astype(float).tolist()
+    high = data["High"].astype(float).tolist()
+    low = data["Low"].astype(float).tolist()
+    close = data["Close"].astype(float).tolist()
+    if not all(math.isfinite(x) for x in high + low + close):
+        return []
+    upper = lower = None
+    last_break = -1
+    direction = None
+    events = []
+    for i in range(4, len(data)):
+        p = i - 2
+        # A pivot is only available after its two right-hand bars have closed.
+        if upper is None and p >= last_break and high[p] > max(high[p-2:p] + high[p+1:p+3]):
+            upper = (p, high[p])
+        if lower is None and p >= last_break and low[p] < min(low[p-2:p] + low[p+1:p+3]):
+            lower = (p, low[p])
+        if upper is not None and close[i] > upper[1] and (lower is not None or direction is not None):
+            start = upper[0] + 1
+            if start >= i:
+                continue
+            j = min(range(start, i), key=lambda k: low[k])
+            protected = (j, low[j])
+            continuation = direction == "LONG" and lower is not None and protected[1] > lower[1]
+            events.append(("LONG", i, upper[1], protected[1], continuation))
+            direction, last_break = "LONG", i
+            lower, upper = protected, None
+        elif lower is not None and close[i] < lower[1] and (upper is not None or direction is not None):
+            start = lower[0] + 1
+            if start >= i:
+                continue
+            j = max(range(start, i), key=lambda k: high[k])
+            protected = (j, high[j])
+            continuation = direction == "SHORT" and upper is not None and protected[1] < upper[1]
+            events.append(("SHORT", i, lower[1], protected[1], continuation))
+            direction, last_break = "SHORT", i
+            upper, lower = protected, None
+    return events
 
-    swing_highs = []
-    swing_lows = []
-    for i in range(1, len(highs) - 1):
-        if highs[i] > highs[i - 1] and highs[i] > highs[i + 1]:
-            swing_highs.append(highs[i])
-        if lows[i] < lows[i - 1] and lows[i] < lows[i + 1]:
-            swing_lows.append(lows[i])
 
-    if len(swing_highs) >= 2 and len(swing_lows) >= 2:
-        hh = swing_highs[-1] > swing_highs[-2]
-        hl = swing_lows[-1] > swing_lows[-2]
-        lh = swing_highs[-1] < swing_highs[-2]
-        ll = swing_lows[-1] < swing_lows[-2]
-
-        if hh and hl:
-            return "BULL"
-        if lh and ll:
-            return "BEAR"
-
-    recent = data.tail(6)
-    older = data.iloc[-12:-6]
-    if len(older) == 6:
-        recent_high = float(recent["High"].mean())
-        recent_low = float(recent["Low"].mean())
-        older_high = float(older["High"].mean())
-        older_low = float(older["Low"].mean())
-
-        if recent_high > older_high and recent_low > older_low:
-            return "BULL"
-        if recent_high < older_high and recent_low < older_low:
-            return "BEAR"
-
-    return "MIXED"
+def detect_structure(frame: pd.DataFrame, lookback: int = 120) -> str:
+    """No mean-price fallback: require new data and a valid protected swing."""
+    if frame is None or len(frame) < 9:
+        return "N/A"
+    events = valid_structure_events(frame, lookback)
+    if not events or not events[-1][4]:
+        return "MIXED"
+    return "BULL" if events[-1][0] == "LONG" else "BEAR"
 
 
 def structure_matches(direction: str, structure: str) -> bool:
@@ -654,13 +667,14 @@ def calculate_trade_plan(
     zone: Optional[float],
     h1: pd.DataFrame,
     h4: pd.DataFrame,
+    d1: Optional[pd.DataFrame] = None,
 ):
     """
     Conservative plan created only after a fresh H1 BRC confirmation.
 
     Entry = latest completed H1 close.
-    SL = BRC zone +/- 0.35 * H1 ATR(14).
-    TP = nearest completed H4 swing target beyond entry.
+    SL = beyond the H1 retest extreme and zone, with ATR buffer.
+    TP = before the nearest opposing H1/H4/D1 body zone or H4 swing.
     RR is rejected when below MIN_RR.
     """
     if (
@@ -681,9 +695,14 @@ def calculate_trade_plan(
 
     buffer = SL_ATR_BUFFER * atr
     swing_highs, swing_lows = local_swing_levels(h4)
-
+    pivot_i, active_level = find_key_h1_level(direction, h1)
+    if pivot_i is None or active_level is None or abs(active_level - zone) > 1e-10:
+        return entry, None, None, None, False
+    retest_bars = h1.tail(180).iloc[pivot_i + 2:]
+    if retest_bars.empty:
+        return entry, None, None, None, False
     if direction == "LONG":
-        stop = float(zone) - buffer
+        stop = min(float(zone), float(retest_bars["Low"].min())) - buffer
         if stop >= entry:
             return entry, None, None, None, False
 
@@ -701,7 +720,7 @@ def calculate_trade_plan(
         reward = target - entry
 
     else:
-        stop = float(zone) + buffer
+        stop = max(float(zone), float(retest_bars["High"].max())) + buffer
         if stop <= entry:
             return entry, None, None, None, False
 
@@ -721,66 +740,104 @@ def calculate_trade_plan(
         risk = stop - entry
         reward = entry - target
 
+    # Do not project through an intervening body zone, including a D1 zone
+    # whose original support/resistance role has since flipped.
+    sign = 1 if direction == "LONG" else -1
+    barriers = []
+    for frame in (h1, h4, d1):
+        if frame is None:
+            continue
+        for _, level, width in body_reaction_zones(frame):
+            if abs(level - zone) <= 0.25 * atr:
+                continue  # the very zone already broken/retested
+            if sign * (level - entry) + width >= 0:
+                barriers.append(level - sign * width)
+    if barriers:
+        barrier = min(barriers) if direction == "LONG" else max(barriers)
+        target = min(target, barrier) if direction == "LONG" else max(target, barrier)
+    target -= sign * 0.05 * atr
+    reward = sign * (target - entry)
+
     if risk <= 0 or reward <= 0:
         return entry, stop, target, None, False
 
-    rr = round(reward / risk, 2)
-    return entry, stop, target, rr, rr >= MIN_RR
+    raw_rr = reward / risk
+    return entry, stop, target, round(raw_rr, 2), raw_rr >= MIN_RR
+
+
+def body_reaction_zones(frame: pd.DataFrame, lookback: int = 180):
+    """Repeated body-edge reactions, including role reversals.
+
+    Returns (last confirmed touch position, center, half-width).
+    Numerical proxies (not rules supplied by the instructor): two distinct
+    visits >= 4 bars apart, body >= 0.10 ATR, cluster span <= 0.20 ATR.
+    Positions are relative to the input frame, not its tail.
+    """
+    if frame is None or len(frame) < 16:
+        return []
+    atr = current_atr(frame)
+    if atr is None or atr <= 0:
+        return []
+    data = frame.tail(lookback)
+    offset = len(frame) - len(data)
+    highs = data["High"].astype(float).tolist()
+    lows = data["Low"].astype(float).tolist()
+    opens = data["Open"].astype(float).tolist()
+    closes = data["Close"].astype(float).tolist()
+    edges = []
+    for i in range(2, len(data) - 2):
+        if abs(closes[i] - opens[i]) < 0.10 * atr:
+            continue
+        if highs[i] >= max(highs[i-2:i+3]) and highs[i] > min(highs[i-2:i+3]):
+            edges.append((i, max(opens[i], closes[i])))
+        if lows[i] <= min(lows[i-2:i+3]) and lows[i] < max(lows[i-2:i+3]):
+            edges.append((i, min(opens[i], closes[i])))
+    clusters = []
+    for pos, value in sorted(edges, key=lambda x: x[1]):
+        if not clusters or value - clusters[-1][0][1] > 0.20 * atr:
+            clusters.append([])
+        clusters[-1].append((pos, value))
+    zones = []
+    for cluster in clusters:
+        visits = []
+        for pos in sorted({p for p, _ in cluster}):
+            if not visits or pos - visits[-1] >= 4:
+                visits.append(pos)
+        if len(visits) < 2:
+            continue
+        lo = min(v for _, v in cluster)
+        hi = max(v for _, v in cluster)
+        zones.append((offset + max(p for p, _ in cluster) + 2,
+                      (lo + hi) / 2, max((hi - lo) / 2, 0.05 * atr)))
+    return zones
 
 
 def find_key_h1_level(direction: str, h1: pd.DataFrame):
+    """Select a body zone known BEFORE a recent close through it.
+
+    Return the bar immediately before the break, or the activation bar of
+    the nearest unbroken zone. Do not select a zone using future touches.
     """
-    Find a CONFIRMED H1 swing resistance/support.
-
-    We deliberately use a much wider pivot window than the old 3-candle rule:
-    15 candles left + 15 candles right, close to the support/resistance logic
-    the user follows on TradingView.
-
-    LONG  -> latest confirmed swing HIGH = resistance to break.
-    SHORT -> latest confirmed swing LOW  = support to break.
-    """
-    if direction not in {"LONG", "SHORT"} or h1 is None:
+    if direction not in {"LONG", "SHORT"} or h1 is None or len(h1) < 40:
         return None, None
-
-    data = h1.tail(180).copy()
-    min_bars = H1_SWING_LEFT + H1_SWING_RIGHT + 5
-    if len(data) < min_bars:
+    data = h1.tail(180)
+    close = data["Close"].astype(float).tolist()
+    atr = current_atr(data)
+    if atr is None or atr <= 0:
         return None, None
-
-    highs = data["High"].astype(float).tolist()
-    lows = data["Low"].astype(float).tolist()
-    atr = current_atr(h1)
-    min_prominence = (
-        H1_SWING_PROMINENCE_ATR * atr
-        if atr is not None and atr > 0
-        else 0.0
-    )
-
-    pivots = []
-    for i in range(H1_SWING_LEFT, len(data) - H1_SWING_RIGHT):
-        left = i - H1_SWING_LEFT
-        right = i + H1_SWING_RIGHT + 1
-
-        window_high = max(highs[left:right])
-        window_low = min(lows[left:right])
-
-        if direction == "LONG":
-            level = highs[i]
-            is_pivot = level >= window_high
-            prominence = level - window_low
-        else:
-            level = lows[i]
-            is_pivot = level <= window_low
-            prominence = window_high - level
-
-        if is_pivot and prominence >= min_prominence:
-            pivots.append((i, float(level)))
-
-    if not pivots:
-        return None, None
-
-    # Latest confirmed major H1 pivot.
-    return pivots[-1]
+    buffer = 0.15 * atr
+    sign = 1 if direction == "LONG" else -1
+    horizon = MAX_BREAK_TO_RETEST_BARS + MAX_RETEST_TO_CONFIRM_BARS + MAX_CONFIRMED_SETUP_AGE_BARS
+    for i in range(len(data) - 1, max(39, len(data) - horizon - 1), -1):
+        for _, level, width in sorted(body_reaction_zones(data.iloc[:i]), key=lambda z: abs(close[i-1] - z[1])):
+            if (sign * (close[i-1] - level) <= buffer
+                    and sign * (close[i] - level) > buffer
+                    and sign * (close[i] - level) > width):
+                return i - 1, level
+    # Current unbroken resistance for long or support for short.
+    available = [(pos, level) for pos, level, _ in body_reaction_zones(data)
+                 if sign * (level - close[-1]) >= 0]
+    return min(available, key=lambda z: abs(z[1] - close[-1])) if available else (None, None)
 
 
 def detect_brc(direction: str, h1: pd.DataFrame):
@@ -861,6 +918,8 @@ def detect_brc(direction: str, h1: pd.DataFrame):
             touched = retest["high"] >= level - tolerance
             held = retest["close"] <= level + tolerance
 
+        if not held:
+            return "WAIT NEW RETEST", level
         if touched and held:
             retest_i = i
             break
@@ -893,6 +952,8 @@ def detect_brc(direction: str, h1: pd.DataFrame):
                 and confirm["close"] < retest_candle["low"]
             )
 
+        if (direction == "LONG" and confirm["close"] < level - tolerance) or (direction == "SHORT" and confirm["close"] > level + tolerance):
+            return "WAIT NEW RETEST", level
         if not confirmed:
             continue
 
@@ -932,47 +993,13 @@ def detect_brc(direction: str, h1: pd.DataFrame):
 
 
 def confirmed_daily_levels(frame: pd.DataFrame):
-    """D1 reversal zones require pivot confirmation AND repeated tests.
-
-    Two distinct visits (at least four completed trading days apart) are
-    required. A lone range extreme or an isolated wick is NOT an HTF zone.
-    """
+    """Repeated D1 body zones, classified by current price, not old role."""
     if frame is None or len(frame) < 16:
         return [], []
-    reference = frame.tail(REVERSAL_D1_LOOKBACK).iloc[:-2]
-    if len(reference) < 12:
-        return [], []
-    atr = current_atr(frame)
-    if atr is None or atr <= 0:
-        return [], []
-    highs = reference["High"].astype(float).tolist()
-    lows = reference["Low"].astype(float).tolist()
-    tolerance = 0.20 * atr
-
-    def has_independent_touches(series, level):
-        last_visit = -5
-        touches = 0
-        for pos, price in enumerate(series):
-            if abs(price - level) <= tolerance and pos - last_visit >= 4:
-                last_visit = pos
-                touches += 1
-                if touches >= 2:
-                    return True
-        return False
-
-    resistance, support = [], []
-    for i in range(2, len(reference) - 2):
-        if (
-            highs[i] >= max(highs[i - 2:i + 3])
-            and has_independent_touches(highs, highs[i])
-        ):
-            resistance.append(highs[i])
-        if (
-            lows[i] <= min(lows[i - 2:i + 3])
-            and has_independent_touches(lows, lows[i])
-        ):
-            support.append(lows[i])
-    return sorted(set(resistance)), sorted(set(support))
+    ref = frame.tail(REVERSAL_D1_LOOKBACK).iloc[:-2]
+    levels = [level for _, level, _ in body_reaction_zones(ref)]
+    price = float(frame["Close"].iloc[-1])
+    return sorted(x for x in levels if x >= price), sorted(x for x in levels if x <= price)
 
 
 def directional_rejection(direction: str, candle: pd.Series, atr: float) -> bool:
@@ -1376,9 +1403,9 @@ def setup_grade(
 
     if brc_status == "READY" and ema_passes == 3 and structure_both and adx_ok and rr_pass:
         return "A+ READY"
-    if brc_status == "READY" and ema_passes >= 2 and quality >= 65 and rr_pass:
+    if brc_status == "READY" and structure_both and ema_passes >= 2 and quality >= 65 and rr_pass:
         return "A"
-    if brc_status == "RETEST" and ema_passes >= 2 and quality >= 65:
+    if brc_status == "RETEST" and structure_both and ema_passes >= 2 and quality >= 65:
         return "A"
     return "WATCH"
 
@@ -1679,10 +1706,13 @@ def scan_pair(pair: str) -> PairScan:
                 if direction in {"LONG", "SHORT"}:
                     d1_structure = detect_structure(d1_candles)
                     h4_structure = detect_structure(h4_candles)
-                    brc_status, zone = detect_brc(direction, h1_candles)
-                    entry, stop_loss, take_profit, rr, rr_pass = calculate_trade_plan(
-                        direction, brc_status, zone, h1_candles, h4_candles
-                    )
+                    if structure_matches(direction, d1_structure) and structure_matches(direction, h4_structure):
+                        brc_status, zone = detect_brc(direction, h1_candles)
+                        if brc_status == "READY" and not structure_matches(direction, detect_structure(h1_candles)):
+                            brc_status = "WAIT H1 STRUCTURE"
+                        entry, stop_loss, take_profit, rr, rr_pass = calculate_trade_plan(
+                            direction, brc_status, zone, h1_candles, h4_candles, d1_candles
+                        )
 
                 if ENABLE_HTF_REVERSAL:
                     try:
