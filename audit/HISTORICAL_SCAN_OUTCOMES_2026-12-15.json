@@ -1,0 +1,101 @@
+{
+  "audit_run_id": 49559962475,
+  "as_of": "2026-12-15",
+  "source": "TradingView OANDA 15-minute OHLC",
+  "method": "Hypothetical recorded entry price must be touched after publication; use full bars starting after publication. If a target/stop is crossed before entry, no confirmed fill. If entry and exit level occur in same bar, ambiguous. Excludes spread, slippage and costs; initial partial candle is unobserved. These are not verified real trades.",
+  "archive": {
+    "revisions": 672,
+    "actual_reports": 671,
+    "placeholder": 1,
+    "unrecognized_trend_table": 113,
+    "raw_ready_rows": 157,
+    "distinct_exact_plans": 127,
+    "a_plus_plans": 12,
+    "a_plans": 21,
+    "watch_plans": 94
+  },
+  "results": [
+    {
+      "date": "2026-10-05T15:02:00+03:00",
+      "pair": "EURUSD",
+      "grade": "A+ READY",
+      "direction": "SHORT",
+      "entry": 1.12082,
+      "sl": 1.12261,
+      "tp": 1.11657,
+      "rr": 2.39,
+      "status": "SL",
+      "r": -1,
+      "first_full_bar": "2026-10-05T12:15:00Z",
+      "exit_bar": "2026-10-06T01:00:00Z"
+    },
+    {
+      "date": "2026-10-30T01:38:00+02:00",
+      "pair": "EURGBP",
+      "grade": "A+ READY",
+      "direction": "SHORT",
+      "entry": 0.83588,
+      "sl": 0.83597,
+      "tp": 0.8357,
+      "rr": 1.95,
+      "status": "AMBIGUOUS",
+      "bar": "2026-10-29T23:45:00Z"
+    },
+    {
+      "date": "2026-11-02T12:01:00+02:00",
+      "pair": "GBPNZD",
+      "grade": "A+ READY",
+      "direction": "LONG",
+      "entry": 2.38194,
+      "sl": 2.38155,
+      "tp": 2.38248,
+      "rr": 1.4,
+      "status": "NO CONFIRMED FILL",
+      "first_full_bar": "2026-11-02T10:15:00Z"
+    },
+    {
+      "date": "2026-10-30T04:59:00+02:00",
+      "pair": "GBPJPY",
+      "grade": "A",
+      "direction": "LONG",
+      "entry": 210.832,
+      "sl": 210.545,
+      "tp": 211.184,
+      "rr": 1.23,
+      "status": "TP",
+      "r": 1.23,
+      "exit_bar": "2026-10-30T06:30:00Z"
+    },
+    {
+      "date": "2026-10-26T21:21:00+02:00",
+      "pair": "CADJPY",
+      "grade": "A",
+      "direction": "LONG",
+      "entry": 112.28,
+      "sl": 112.206,
+      "tp": 112.535,
+      "rr": 3.44,
+      "status": "NO CONFIRMED FILL",
+      "target_bar": "2026-10-27T02:45:00Z"
+    },
+    {
+      "date": "2026-11-06T11:22:00+02:00",
+      "pair": "CADCHF",
+      "grade": "A",
+      "direction": "SHORT",
+      "entry": 0.58148,
+      "sl": 0.58212,
+      "tp": 0.58071,
+      "rr": 1.2,
+      "status": "SL",
+      "r": -1,
+      "exit_bar": "2026-11-06T12:00:00Z"
+    }
+  ],
+  "limitations": [
+    "TradingView tool quota stopped remaining historical OHLC requests; 9 A+ and 18 A plans have no outcome check yet.",
+    "Exact plans may belong to same setup; do not aggregate into independent-trade win rate.",
+    "113 reports had no recognized trend table; inspect before claiming exhaustive setup extraction.",
+    "First partial candle and intra-bar ordering unavailable; fill model is provisional."
+  ]
+}
