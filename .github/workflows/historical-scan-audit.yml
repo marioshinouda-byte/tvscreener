@@ -1,0 +1,23 @@
+name: Historical Forex scan audit
+on:
+  push:
+    branches: [historical-scan-audit-20261215]
+    paths: ['.github/workflows/historical-scan-audit.yml', 'scripts/audit_historical_scans.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Inventory historical scan reports
+        run: python3 scripts/audit_historical_scans.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-forex-audit
+          path: audit-output/
+          retention-days: 30
