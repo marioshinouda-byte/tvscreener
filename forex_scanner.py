@@ -1950,6 +1950,9 @@ def scan_pair(pair: str) -> PairScan:
                         entry, stop_loss, take_profit, rr, rr_pass = calculate_trade_plan(
                             direction, brc_status, zone, h1_candles, h4_candles, d1_candles
                         )
+                        if brc_status == "READY" and not rr_pass:
+                            brc_status = "WAIT RR"
+                            entry = stop_loss = take_profit = None
 
                 if ENABLE_HTF_REVERSAL:
                     try:
