@@ -166,6 +166,7 @@ class PairScan:
     # Timestamp of the last closed H1 candle used by BRC and structure checks.
     h1_closed_at: Optional[object] = None
     oanda_prescreen: Optional[OandaPreScreen] = None
+    daily_body_zones: tuple[float, ...] = ()
 
 
 @dataclass
@@ -992,14 +993,249 @@ def detect_brc(direction: str, h1: pd.DataFrame):
 
 
 
+def legacy_reversal_h1_level(direction: str, h1: pd.DataFrame):
+    """
+    Find a CONFIRMED H1 swing resistance/support.
+
+    We deliberately use a much wider pivot window than the old 3-candle rule:
+    15 candles left + 15 candles right, close to the support/resistance logic
+    the user follows on TradingView.
+
+    LONG  -> latest confirmed swing HIGH = resistance to break.
+    SHORT -> latest confirmed swing LOW  = support to break.
+    """
+    if direction not in {"LONG", "SHORT"} or h1 is None:
+        return None, None
+
+    data = h1.tail(180).copy()
+    min_bars = H1_SWING_LEFT + H1_SWING_RIGHT + 5
+    if len(data) < min_bars:
+        return None, None
+
+    highs = data["High"].astype(float).tolist()
+    lows = data["Low"].astype(float).tolist()
+    atr = current_atr(h1)
+    min_prominence = (
+        H1_SWING_PROMINENCE_ATR * atr
+        if atr is not None and atr > 0
+        else 0.0
+    )
+
+    pivots = []
+    for i in range(H1_SWING_LEFT, len(data) - H1_SWING_RIGHT):
+        left = i - H1_SWING_LEFT
+        right = i + H1_SWING_RIGHT + 1
+
+        window_high = max(highs[left:right])
+        window_low = min(lows[left:right])
+
+        if direction == "LONG":
+            level = highs[i]
+            is_pivot = level >= window_high
+            prominence = level - window_low
+        else:
+            level = lows[i]
+            is_pivot = level <= window_low
+            prominence = window_high - level
+
+        if is_pivot and prominence >= min_prominence:
+            pivots.append((i, float(level)))
+
+    if not pivots:
+        return None, None
+
+    # Latest confirmed major H1 pivot.
+    return pivots[-1]
+
+def legacy_reversal_brc(direction: str, h1: pd.DataFrame):
+    """
+    H1 Break -> Retest -> Confirmation using a CONFIRMED major swing level.
+
+    This replaces the old 3-candle high/low rule that could mark small local
+    noise as BREAK.
+
+    Status flow:
+    WAIT FOR BREAK -> BREAK -> RETEST -> READY
+    or WAIT NEW RETEST if the confirmation became stale/price ran away.
+    """
+    if direction not in {"LONG", "SHORT"} or h1 is None or len(h1) < 40:
+        return "WAIT", None
+
+    data = h1.tail(180).copy()
+    candles = [
+        {
+            "open": float(row["Open"]),
+            "high": float(row["High"]),
+            "low": float(row["Low"]),
+            "close": float(row["Close"]),
+        }
+        for _, row in data.iterrows()
+    ]
+
+    pivot_i, level = legacy_reversal_h1_level(direction, data)
+    if pivot_i is None or level is None:
+        return "WAIT", None
+
+    atr = current_atr(h1)
+    tolerance = 0.25 * atr if atr else 0.0015 * candles[-1]["close"]
+    break_buffer = (
+        0.05 * atr
+        if atr
+        else 0.0003 * candles[-1]["close"]
+    )
+    max_ready_distance = (
+        MAX_READY_DISTANCE_ATR * atr
+        if atr
+        else 0.0030 * candles[-1]["close"]
+    )
+
+    latest_i = len(candles) - 1
+
+    # Search for a real H1 CLOSE through the confirmed swing level.
+    break_i = None
+    for i in range(pivot_i + 1, len(candles)):
+        close = candles[i]["close"]
+        if direction == "LONG":
+            broke = close > level + break_buffer
+        else:
+            broke = close < level - break_buffer
+
+        if broke:
+            break_i = i
+            break
+
+    if break_i is None:
+        return "WAIT FOR BREAK", level
+
+    # Keep the broken zone active for the configured number of closed H1 candles.
+    # The retest candle may be the latest candle; confirmation must come after it.
+    max_retest_i = min(
+        break_i + MAX_BREAK_TO_RETEST_BARS,
+        latest_i,
+    )
+
+    retest_i = None
+    for i in range(break_i + 1, max_retest_i + 1):
+        retest = candles[i]
+
+        if direction == "LONG":
+            touched = retest["low"] <= level + tolerance
+            held = retest["close"] >= level - tolerance
+        else:
+            touched = retest["high"] >= level - tolerance
+            held = retest["close"] <= level + tolerance
+
+        if touched and held:
+            retest_i = i
+            break
+
+    if retest_i is None:
+        # Once the configured retest window closes, discard this broken zone.
+        if latest_i - break_i >= MAX_BREAK_TO_RETEST_BARS:
+            return "WAIT NEW RETEST", level
+        return "BREAK", level
+
+    max_confirm_i = min(
+        retest_i + MAX_RETEST_TO_CONFIRM_BARS,
+        latest_i,
+    )
+
+    for confirm_i in range(retest_i + 1, max_confirm_i + 1):
+        confirm = candles[confirm_i]
+
+        retest_candle = candles[retest_i]
+        if direction == "LONG":
+            confirmed = (
+                confirm["close"] > confirm["open"]
+                and confirm["close"] > level
+                and confirm["close"] > retest_candle["high"]
+            )
+        else:
+            confirmed = (
+                confirm["close"] < confirm["open"]
+                and confirm["close"] < level
+                and confirm["close"] < retest_candle["low"]
+            )
+
+        if not confirmed:
+            continue
+
+        # Keep READY only while the confirmation is within the configured
+        # number of completed H1 candles.
+        confirm_age = latest_i - confirm_i
+        if confirm_age > MAX_CONFIRMED_SETUP_AGE_BARS:
+            return "WAIT NEW RETEST", level
+
+        # Invalidate the remembered setup if price closes back through the zone.
+        post_confirm = candles[confirm_i + 1: latest_i + 1]
+        if direction == "LONG":
+            invalidated = any(
+                candle["close"] < level - tolerance
+                for candle in post_confirm
+            )
+        else:
+            invalidated = any(
+                candle["close"] > level + tolerance
+                for candle in post_confirm
+            )
+        if invalidated:
+            return "WAIT NEW RETEST", level
+
+        # Don't chase a move that has already extended away from the zone now.
+        if abs(candles[-1]["close"] - level) > max_ready_distance:
+            return "WAIT NEW RETEST", level
+
+        return "READY", level
+
+    # Retest exists but no fresh confirmation yet.
+    if latest_i - retest_i <= MAX_RETEST_TO_CONFIRM_BARS:
+        return "RETEST", level
+
+    return "WAIT NEW RETEST", level
+
+
 def confirmed_daily_levels(frame: pd.DataFrame):
-    """Repeated D1 body zones, classified by current price, not old role."""
+    """D1 reversal zones require pivot confirmation AND repeated tests.
+
+    Two distinct visits (at least four completed trading days apart) are
+    required. A lone range extreme or an isolated wick is NOT an HTF zone.
+    """
     if frame is None or len(frame) < 16:
         return [], []
-    ref = frame.tail(REVERSAL_D1_LOOKBACK).iloc[:-2]
-    levels = [level for _, level, _ in body_reaction_zones(ref)]
-    price = float(frame["Close"].iloc[-1])
-    return sorted(x for x in levels if x >= price), sorted(x for x in levels if x <= price)
+    reference = frame.tail(REVERSAL_D1_LOOKBACK).iloc[:-2]
+    if len(reference) < 12:
+        return [], []
+    atr = current_atr(frame)
+    if atr is None or atr <= 0:
+        return [], []
+    highs = reference["High"].astype(float).tolist()
+    lows = reference["Low"].astype(float).tolist()
+    tolerance = 0.20 * atr
+
+    def has_independent_touches(series, level):
+        last_visit = -5
+        touches = 0
+        for pos, price in enumerate(series):
+            if abs(price - level) <= tolerance and pos - last_visit >= 4:
+                last_visit = pos
+                touches += 1
+                if touches >= 2:
+                    return True
+        return False
+
+    resistance, support = [], []
+    for i in range(2, len(reference) - 2):
+        if (
+            highs[i] >= max(highs[i - 2:i + 3])
+            and has_independent_touches(highs, highs[i])
+        ):
+            resistance.append(highs[i])
+        if (
+            lows[i] <= min(lows[i - 2:i + 3])
+            and has_independent_touches(lows, lows[i])
+        ):
+            support.append(lows[i])
+    return sorted(set(resistance)), sorted(set(support))
 
 
 def directional_rejection(direction: str, candle: pd.Series, atr: float) -> bool:
@@ -1193,7 +1429,7 @@ def analyze_htf_reversal(
 
             moved_away = away >= 0.45 * h4_atr
             stale_move = away > 2.75 * d1_atr
-            brc_status, h1_zone = detect_brc(direction, h1)
+            brc_status, h1_zone = legacy_reversal_brc(direction, h1)
 
             break_distance_atr = None
             if brc_status == "WAIT FOR BREAK" and h1_zone is not None:
@@ -1700,6 +1936,7 @@ def scan_pair(pair: str) -> PairScan:
                     ema_passes = 0
                     bias = "MIXED" if all(signal is not None for signal in signals[:2]) else "NO DATA"
 
+                daily_body_zones = tuple(sorted(level for _, level, _ in body_reaction_zones(d1_candles)))
                 adx_h4 = calculate_adx(h4_candles)
                 adx_h1 = calculate_adx(h1_candles)
 
@@ -1775,6 +2012,7 @@ def scan_pair(pair: str) -> PairScan:
             reversal=reversal,
             w1_rating=w1,
             h1_closed_at=h1_closed_at,
+            daily_body_zones=locals().get("daily_body_zones", ()),
             oanda_prescreen=oanda_preview,
         )
 
@@ -2038,7 +2276,7 @@ def write_markdown(
         "> Τα D1/H4 σχηματίζονται πλέον σε συνεδρίες Νέας Υόρκης 17:00, με αποκλεισμό των κλειστών ωρών Σαββατοκύριακου. Απαιτείται ακόμη ξεχωριστός έλεγχος ολόκληρου του ιστορικού OHLC.",
         "> Στους πίνακες, η τιμή είναι το close του τελευταίου επαληθευμένου κλεισμένου H1. Δ zone = close μείον H1 zone σε pips (+ πάνω από τη zone, − κάτω από τη zone).",
         "",
-        f"> **W1 / Weekly:** χρησιμοποιείται ως ανώτερο context και εμφανίζεται στο scan. **Δεν αλλάζει** το A+ rule: D1/H4/H1 alignment + EMA50 3/3 + D1/H4 structure + ADX + **confirmation ηλικίας έως {MAX_CONFIRMED_SETUP_AGE_BARS} κλεισμένων H1 κεριών**, χωρίς ακύρωση ή υπερβολική απόσταση από τη zone + **RR ≥ 1.2**.",
+        f"> **W1 / Weekly:** χρησιμοποιείται ως ανώτερο context και εμφανίζεται στο scan. **Δεν αλλάζει** το A+ rule: D1/H4/H1 alignment + EMA50 3/3 + D1/H4/H1 BOS-confirmed structure + ADX + **confirmation ηλικίας έως {MAX_CONFIRMED_SETUP_AGE_BARS} κλεισμένων H1 κεριών**, χωρίς ακύρωση ή υπερβολική απόσταση από τη zone + **RR ≥ 1.2**.",
         "",
         "## 🟢 ENTRY READY — Trend",
         "",
@@ -2110,6 +2348,18 @@ def write_markdown(
         )
     if not weekly:
         lines.append("| — | Δεν υπάρχουν επαρκή δεδομένα για εβδομαδιαία επιλογή | — | — | — | — | — | — | — | — | — |")
+
+    lines += ["", "### D1 body zones — Weekly Top 5", "",
+              "| Pair | Support 1 | Support 2 | Resistance 1 | Resistance 2 |",
+              "|---|---:|---:|---:|---:|"]
+    for r in weekly:
+        price = r.price
+        supports = sorted((z for z in r.daily_body_zones if price is not None and z <= price), reverse=True)[:2]
+        resistances = sorted(z for z in r.daily_body_zones if price is not None and z >= price)[:2]
+        supports += [None] * (2 - len(supports))
+        resistances += [None] * (2 - len(resistances))
+        lines.append(f"| {r.pair} | {fmt_price(r.pair, supports[0])} | {fmt_price(r.pair, supports[1])} | {fmt_price(r.pair, resistances[0])} | {fmt_price(r.pair, resistances[1])} |")
+    lines += ["", "> Body zones: at least two distinct reactions; values are zone centers, not exact entries."]
 
     lines += [
         "",
@@ -2282,7 +2532,7 @@ def write_markdown(
         "- **D1/H4 Struct:** BULL ή BEAR από ολοκληρωμένα swing highs/lows.",
         "- **ADX:** πάνω από ~20 δείχνει ισχυρότερη τάση· δεν είναι μόνο του σήμα εισόδου.",
         "- **BRC:** break σε επιβεβαιωμένο H1 swing, retest στη ζώνη και confirmation με κλείσιμο πέρα από το high/low του retest candle. READY ισχύει μόνο για confirmation στο τελευταίο ή αμέσως προηγούμενο κλεισμένο H1. Ανοιχτά κεριά αποκλείονται.",
-        "- **Entry/SL/TP:** εμφανίζονται μόνο όταν το BRC είναι READY. Entry = τελευταίο κλεισμένο H1, SL = H1 zone ± 0.35×ATR, TP = κοντινότερο ολοκληρωμένο H4 swing target.",
+        "- **Entry/SL/TP:** εμφανίζονται μόνο όταν το BRC είναι READY. Entry = τελευταίο κλεισμένο H1, SL = πέρα από το H1 retest extreme και τη zone ± 0.35×ATR, TP = πριν από την κοντινότερη H1/H4/D1 body zone ή H4 swing.",
         f"- **RR:** ✅ όταν RR ≥ {MIN_RR:.1f}, ❌ όταν είναι χαμηλότερο. Το A+ READY απαιτεί RR pass.",
         "- **A+ READY (Trend):** απαιτεί συμφωνία Yahoo/OANDA H1 και ανεξάρτητο TradingView Pine audit στα D1/H4/H1 με ίδιο H1/zone/κατεύθυνση. Χωρίς φρέσκια ανεξάρτητη επιβεβαίωση δεν εμφανίζεται Entry. Πριν από trade χρειάζεται οπτικός έλεγχος chart, spread/news και sizing.",
         "",
