@@ -1,6 +1,6 @@
 # OANDA — Top 5 προς έλεγχο
 
-**Δημιουργήθηκε:** 15/12/2026 18:48 (ώρα Ελλάδας)
+**Δημιουργήθηκε:** 16/12/2026 10:04 (ώρα Ελλάδας)
 
 **Υποψήφια:** 5 από 28 ζευγάρια
 
@@ -10,11 +10,11 @@
 
 | # | Ζευγάρι | Κατεύθυνση ελέγχου | Ranking /100 | W1 | D1 | H4 | H1 | EMA50 TV | ADX H4 | ADX H1 | Προηγούμενο H1 OANDA (Αθήνα) | OANDA update |
 |---:|---|---|---:|---|---|---|---|---|---:|---:|---|---|
-| 1 | **AUDNZD** | SHORT (WATCH ONLY) | 69.8 | SELL | STRONG SELL | STRONG SELL | STRONG SELL | 3/3 verified fields | 54.8 | 37.3 | 15/12 17:00 | RECENT |
-| 2 | **EURAUD** | LONG (WATCH ONLY) | 66.2 | BUY | STRONG BUY | STRONG BUY | STRONG BUY | 3/3 verified fields | 36.4 | 38.7 | 15/12 17:00 | RECENT |
-| 3 | **GBPAUD** | LONG (WATCH ONLY) | 62.1 | STRONG BUY | STRONG BUY | BUY | BUY | 3/3 verified fields | 31.3 | 21.4 | 15/12 17:00 | RECENT |
-| 4 | **AUDJPY** | SHORT (WATCH ONLY) | 60.3 | SELL | STRONG SELL | SELL | SELL | 3/3 verified fields | 40.0 | 35.3 | 15/12 17:00 | RECENT |
-| 5 | **AUDCAD** | SHORT (WATCH ONLY) | 59.1 | SELL | STRONG SELL | SELL | SELL | 3/3 verified fields | 33.5 | 41.1 | 15/12 17:00 | RECENT |
+| 1 | **AUDCAD** | SHORT (WATCH ONLY) | 70.2 | SELL | STRONG SELL | STRONG SELL | STRONG SELL | 3/3 verified fields | 39.9 | 44.9 | 16/12 09:00 | RECENT |
+| 2 | **EURAUD** | LONG (WATCH ONLY) | 67.3 | STRONG BUY | STRONG BUY | BUY | STRONG BUY | 3/3 verified fields | 40.1 | 44.0 | 16/12 09:00 | RECENT |
+| 3 | **GBPUSD** | SHORT (WATCH ONLY) | 66.6 | STRONG SELL | STRONG SELL | STRONG SELL | STRONG SELL | 3/3 verified fields | 41.0 | 30.4 | 16/12 09:00 | RECENT |
+| 4 | **USDJPY** | LONG (WATCH ONLY) | 66.2 | STRONG BUY | STRONG BUY | STRONG BUY | STRONG BUY | 3/3 verified fields | 30.4 | 26.6 | 16/12 09:00 | RECENT |
+| 5 | **GBPCAD** | SHORT (WATCH ONLY) | 65.2 | SELL | STRONG SELL | STRONG SELL | SELL | 3/3 verified fields | 26.1 | 28.3 | 16/12 09:00 | RECENT |
 
 Η λίστα είναι υποψήφια για χειροκίνητο τελικό έλεγχο μόνο αυτών των γραφημάτων. Δεν προκύπτουν Entry/SL/TP χωρίς ανεξάρτητη επιβεβαίωση πραγματικών OHLC, BRC, spread και ειδήσεων.
 Κατά το Σαββατοκύριακο οι Forex ενδείξεις μπορεί να αντανακλούν το κλείσιμο της Παρασκευής.
