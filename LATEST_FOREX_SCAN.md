@@ -1,8 +1,8 @@
 # Latest Forex Scan
 
-**Τελευταία ενημέρωση:** 18/12/2026 01:38 (Europe/Athens)
+**Τελευταία ενημέρωση:** 18/12/2026 07:19 (Europe/Athens)
 
-**Pairs:** 28  |  **Aligned:** 14  |  **A+ READY:** 0
+**Pairs:** 28  |  **Aligned:** 20  |  **A+ READY:** 0
 
 **HTF Reversal mode:** ON  |  **Candidates:** 2  |  **READY:** 0
 
@@ -18,21 +18,7 @@
 ## 🟢 ENTRY READY — Trend
 
 
-> **Πηγές δεδομένων:** Yahoo OHLC + OANDA H1 διασταύρωση. Επαληθευμένα: 17/28 · Απορρίφθηκαν: 11. Για πλήρη εικόνα δες τους λόγους απόρριψης παρακάτω.
-
-| Ζευγάρι | Κατάσταση πηγής |
-|---|---|
-| EURUSD | PRICE-MISMATCH |
-| GBPUSD | PRICE-MISMATCH |
-| USDCHF | PRICE-MISMATCH |
-| EURCAD | PRICE-MISMATCH |
-| EURAUD | PRICE-MISMATCH |
-| EURNZD | PRICE-MISMATCH |
-| GBPAUD | PRICE-MISMATCH |
-| GBPNZD | PRICE-MISMATCH |
-| AUDNZD | PRICE-MISMATCH |
-| CADCHF | PRICE-MISMATCH |
-| CHFJPY | PRICE-MISMATCH |
+> **Πηγές δεδομένων:** Yahoo OHLC + OANDA H1 διασταύρωση. Επαληθευμένα: 28/28 · Απορρίφθηκαν: 0. Για πλήρη εικόνα δες τους λόγους απόρριψης παρακάτω.
 
 Κανένα A+ READY στο τρέχον scan.
 
@@ -48,11 +34,11 @@
 
 | # | Pair | Dir | Agreement /100 | Κατάσταση | B→R→C | H1 Zone | Τιμή | Απόσταση zone | Κλεισμένο H1 (ώρα Αθήνας) | RR |
 |---:|---|---|---:|---|---|---:|---:|---:|---|---:|
-| 1 | **AUDCAD** | SHORT | **38.0/100** | **⚪ WAIT** | WAIT FOR BREAK | 0.92432 | 0.93043 | +61.1 pips | 18/12 00:00–01:00 | — |
-| 2 | **AUDJPY** | SHORT | **34.9/100** | **⚪ WAIT** | WAIT FOR BREAK | 103.501 | 104.074 | +57.3 pips | 18/12 00:00–01:00 | — |
-| 3 | **AUDUSD** | SHORT | **38.7/100** | **⚪ WAIT** | WAIT FOR BREAK | 0.63776 | 0.64487 | +71.2 pips | 18/12 00:00–01:00 | — |
-| 4 | **CADJPY** | SHORT | **55.0/100** | **⚪ WAIT** | WAIT FOR BREAK | 111.543 | 111.784 | +24.1 pips | 18/12 00:00–01:00 | — |
-| 5 | **GBPCAD** | SHORT | **55.0/100** | **⚪ WAIT** | WAIT FOR BREAK | 1.83778 | 1.84595 | +81.7 pips | 18/12 00:00–01:00 | — |
+| 1 | **AUDCAD** | SHORT | **38.3/100** | **⚪ WAIT** | WAIT FOR BREAK | 0.92432 | 0.93215 | +78.3 pips | 18/12 06:00–07:00 | — |
+| 2 | **AUDJPY** | SHORT | **34.1/100** | **⚪ WAIT** | WAIT FOR BREAK | 103.501 | 104.107 | +60.6 pips | 18/12 06:00–07:00 | — |
+| 3 | **AUDUSD** | SHORT | **39.2/100** | **⚪ WAIT** | WAIT FOR BREAK | 0.63776 | 0.64671 | +89.5 pips | 18/12 06:00–07:00 | — |
+| 4 | **CADJPY** | SHORT | **55.0/100** | **⚪ WAIT** | WAIT FOR BREAK | 111.543 | 111.671 | +12.8 pips | 18/12 06:00–07:00 | — |
+| 5 | **GBPCAD** | SHORT | **55.0/100** | **⚪ WAIT** | WAIT FOR BREAK | 1.83778 | 1.84463 | +68.5 pips | 18/12 06:00–07:00 | — |
 
 ## Νέοι υποψήφιοι για παρακολούθηση — Trend
 
@@ -66,39 +52,51 @@
 
 | # | Pair | Dir | Setup | Bias | EMA50 | D1 Struct | H4 Struct | ADX H4 | ADX H1 | B→R→C | H1 Zone | Τιμή | Δ zone | Κλεισμένο H1 (ώρα Αθήνας) | Entry | SL | TP | RR | Agreement /100 |
 |---:|---|---|---|---|---:|---|---|---:|---:|---|---:|---:|---:|---|---:|---:|---:|---:|---:|
-| 1 | **CADJPY** | SHORT | **WATCH** | ALIGNED | 3/3 | BEAR | BEAR | 35.0 | 21.2 | **WAIT FOR BREAK** | 111.543 | 111.784 | +24.1 pips | 18/12 00:00–01:00 | — | — | — | **—** | **55.0/100** |
-| 2 | **GBPCAD** | SHORT | **WATCH** | ALIGNED | 3/3 | BEAR | BEAR | 40.8 | 33.7 | **WAIT FOR BREAK** | 1.83778 | 1.84595 | +81.7 pips | 18/12 00:00–01:00 | — | — | — | **—** | **55.0/100** |
-| 3 | **GBPJPY** | SHORT | **WATCH** | ALIGNED | 3/3 | BEAR | BEAR | 45.3 | 38.6 | **WAIT FOR BREAK** | 205.417 | 206.494 | +107.7 pips | 18/12 00:00–01:00 | — | — | — | **—** | **55.0/100** |
-| 4 | **NZDJPY** | SHORT | **WATCH** | ALIGNED | 3/3 | BEAR | BEAR | 33.7 | 37.8 | **WAIT FOR BREAK** | 85.800 | 86.293 | +49.3 pips | 18/12 00:00–01:00 | — | — | — | **—** | **55.0/100** |
-| 5 | **EURJPY** | SHORT | **WATCH** | ALIGNED | 3/3 | BEAR | BEAR | 26.8 | 27.6 | **WAIT FOR BREAK** | 172.446 | 173.188 | +74.2 pips | 18/12 00:00–01:00 | — | — | — | **—** | **54.7/100** |
-| 6 | **NZDUSD** | SHORT | **WATCH** | MIXED | 2/3 | BEAR | BEAR | 31.8 | 26.4 | **WAIT FOR BREAK** | 0.53073 | 0.53487 | +41.4 pips | 18/12 00:00–01:00 | — | — | — | **—** | **46.7/100** |
-| 7 | **USDCAD** | LONG | **WATCH** | MIXED | 2/3 | BULL | BULL | 35.0 | 12.5 | **WAIT FOR BREAK** | 1.44923 | 1.44379 | -54.4 pips | 18/12 00:00–01:00 | — | — | — | **—** | **44.9/100** |
-| 8 | **NZDCAD** | SHORT | **WATCH** | MIXED | 2/3 | BEAR | BEAR | 18.3 | 28.9 | **WAIT FOR BREAK** | 0.76738 | 0.77115 | +37.7 pips | 18/12 00:00–01:00 | — | — | — | **—** | **42.7/100** |
-| 9 | **USDJPY** | LONG | **WATCH** | MIXED | 2/3 | BULL | BEAR | 30.2 | 33.5 | **WAIT FOR BREAK** | 162.187 | 161.490 | -69.7 pips | 18/12 00:00–01:00 | — | — | — | **—** | **40.1/100** |
-| 10 | **AUDUSD** | SHORT | **WATCH** | MIXED | 2/3 | BEAR | BULL | 44.0 | 25.1 | **WAIT FOR BREAK** | 0.63776 | 0.64487 | +71.2 pips | 18/12 00:00–01:00 | — | — | — | **—** | **38.7/100** |
-| 11 | **AUDCAD** | SHORT | **WATCH** | MIXED | 2/3 | BEAR | BULL | 35.2 | 27.2 | **WAIT FOR BREAK** | 0.92432 | 0.93043 | +61.1 pips | 18/12 00:00–01:00 | — | — | — | **—** | **38.0/100** |
-| 12 | **AUDJPY** | SHORT | **WATCH** | MIXED | 2/3 | BEAR | BULL | 45.0 | 17.4 | **WAIT FOR BREAK** | 103.501 | 104.074 | +57.3 pips | 18/12 00:00–01:00 | — | — | — | **—** | **34.9/100** |
-| 13 | **EURCHF** | LONG | **WATCH** | MIXED | 2/3 | BULL | BEAR | 16.4 | 20.0 | **WAIT FOR BREAK** | 0.93324 | 0.92987 | -33.7 pips | 18/12 00:00–01:00 | — | — | — | **—** | **28.5/100** |
-| 14 | **AUDCHF** | SHORT | **WATCH** | MIXED | 2/3 | BULL | BULL | 36.7 | 13.3 | **WAIT FOR BREAK** | 0.55668 | 0.55877 | +20.9 pips | 18/12 00:00–01:00 | — | — | — | **—** | **25.5/100** |
+| 1 | **CADJPY** | SHORT | **WATCH** | ALIGNED | 3/3 | BEAR | BEAR | 35.9 | 19.9 | **WAIT FOR BREAK** | 111.543 | 111.671 | +12.8 pips | 18/12 06:00–07:00 | — | — | — | **—** | **55.0/100** |
+| 2 | **EURJPY** | SHORT | **WATCH** | ALIGNED | 3/3 | BEAR | BEAR | 27.2 | 28.0 | **WAIT FOR BREAK** | 172.446 | 172.799 | +35.3 pips | 18/12 06:00–07:00 | — | — | — | **—** | **55.0/100** |
+| 3 | **GBPCAD** | SHORT | **WATCH** | ALIGNED | 3/3 | BEAR | BEAR | 42.0 | 36.4 | **WAIT FOR BREAK** | 1.83778 | 1.84463 | +68.5 pips | 18/12 06:00–07:00 | — | — | — | **—** | **55.0/100** |
+| 4 | **GBPJPY** | SHORT | **WATCH** | ALIGNED | 3/3 | BEAR | BEAR | 47.1 | 39.2 | **WAIT FOR BREAK** | 205.417 | 206.001 | +58.4 pips | 18/12 06:00–07:00 | — | — | — | **—** | **55.0/100** |
+| 5 | **CHFJPY** | SHORT | **WATCH** | ALIGNED | 3/3 | BEAR | BULL | 44.1 | 27.3 | **WAIT FOR BREAK** | 185.221 | 185.860 | +63.9 pips | 18/12 06:00–07:00 | — | — | — | **—** | **53.8/100** |
+| 6 | **NZDJPY** | SHORT | **WATCH** | ALIGNED | 3/3 | BEAR | BULL | 35.1 | 34.6 | **WAIT FOR BREAK** | 85.800 | 86.240 | +44.0 pips | 18/12 06:00–07:00 | — | — | — | **—** | **51.7/100** |
+| 7 | **GBPUSD** | SHORT | **WATCH** | MIXED | 2/3 | BEAR | BEAR | 45.7 | 20.5 | **WAIT FOR BREAK** | 1.27220 | 1.27931 | +71.1 pips | 18/12 06:00–07:00 | — | — | — | **—** | **47.7/100** |
+| 8 | **EURCAD** | SHORT | **WATCH** | ALIGNED | 3/3 | BULL | BEAR | 17.5 | 17.2 | **WAIT FOR BREAK** | 1.54338 | 1.54729 | +39.1 pips | 18/12 06:00–07:00 | — | — | — | **—** | **39.7/100** |
+| 9 | **EURAUD** | LONG | **WATCH** | MIXED | 2/3 | BULL | BEAR | 28.8 | 35.7 | **WAIT FOR BREAK** | 1.67022 | 1.65973 | -104.9 pips | 18/12 06:00–07:00 | — | — | — | **—** | **39.3/100** |
+| 10 | **AUDUSD** | SHORT | **WATCH** | MIXED | 2/3 | BEAR | BULL | 41.6 | 29.5 | **WAIT FOR BREAK** | 0.63776 | 0.64671 | +89.5 pips | 18/12 06:00–07:00 | — | — | — | **—** | **39.2/100** |
+| 11 | **AUDCAD** | SHORT | **WATCH** | MIXED | 2/3 | BEAR | BULL | 32.8 | 30.3 | **WAIT FOR BREAK** | 0.92432 | 0.93215 | +78.3 pips | 18/12 06:00–07:00 | — | — | — | **—** | **38.3/100** |
+| 12 | **USDCHF** | LONG | **WATCH** | MIXED | 2/3 | BULL | BEAR | 22.6 | 35.3 | **WAIT FOR BREAK** | 0.87382 | 0.86634 | -74.8 pips | 18/12 06:00–07:00 | — | — | — | **—** | **37.4/100** |
+| 13 | **AUDNZD** | SHORT | **WATCH** | MIXED | 2/3 | BEAR | BULL | 37.6 | 21.3 | **WAIT FOR BREAK** | 1.19743 | 1.20699 | +95.6 pips | 18/12 06:00–07:00 | — | — | — | **—** | **36.9/100** |
+| 14 | **EURUSD** | SHORT | **WATCH** | MIXED | 2/3 | BEAR | BULL | 28.0 | 25.1 | **WAIT FOR BREAK** | 1.06655 | 1.07331 | +67.5 pips | 18/12 06:00–07:00 | — | — | — | **—** | **36.4/100** |
+| 15 | **USDCAD** | LONG | **WATCH** | MIXED | 2/3 | BULL | BEAR | 32.9 | 19.9 | **WAIT FOR BREAK** | 1.44923 | 1.44207 | -71.6 pips | 18/12 06:00–07:00 | — | — | — | **—** | **36.0/100** |
+| 16 | **NZDUSD** | SHORT | **WATCH** | MIXED | 2/3 | BEAR | MIXED | 29.9 | 25.6 | **WAIT FOR BREAK** | 0.53073 | 0.53570 | +49.8 pips | 18/12 06:00–07:00 | — | — | — | **—** | **35.5/100** |
+| 17 | **AUDJPY** | SHORT | **WATCH** | MIXED | 2/3 | BEAR | BULL | 44.2 | 14.0 | **WAIT FOR BREAK** | 103.501 | 104.107 | +60.6 pips | 18/12 06:00–07:00 | — | — | — | **—** | **34.1/100** |
+| 18 | **CADCHF** | LONG | **WATCH** | MIXED | 2/3 | BULL | BEAR | 13.0 | 27.5 | **WAIT FOR BREAK** | 0.60405 | 0.60075 | -33.0 pips | 18/12 06:00–07:00 | — | — | — | **—** | **31.8/100** |
+| 19 | **EURCHF** | LONG | **WATCH** | MIXED | 2/3 | BULL | BEAR | 15.6 | 14.3 | **WAIT FOR BREAK** | 0.93324 | 0.92955 | -36.9 pips | 18/12 06:00–07:00 | — | — | — | **—** | **26.1/100** |
+| 20 | **AUDCHF** | SHORT | **WATCH** | MIXED | 2/3 | BULL | BULL | 38.2 | 12.0 | **WAIT FOR BREAK** | 0.55668 | 0.56002 | +33.4 pips | 18/12 06:00–07:00 | — | — | — | **—** | **21.7/100** |
 
 ### Rating detail
 
 | Pair | W1 | D1 | H4 | H1 | Direction |
 |---|---|---|---|---|---|
-| CADJPY | SELL | SELL | SELL | SELL | SHORT |
-| GBPCAD | SELL | SELL | SELL | BUY | SHORT |
-| GBPJPY | SELL | SELL | SELL | SELL | SHORT |
-| NZDJPY | SELL | SELL | SELL | BUY | SHORT |
-| EURJPY | SELL | SELL | SELL | NEUTRAL | SHORT |
-| NZDUSD | SELL | SELL | NEUTRAL | BUY | SHORT |
+| CADJPY | SELL | STRONG SELL | STRONG SELL | STRONG SELL | SHORT |
+| EURJPY | STRONG SELL | STRONG SELL | STRONG SELL | STRONG SELL | SHORT |
+| GBPCAD | SELL | SELL | STRONG SELL | SELL | SHORT |
+| GBPJPY | SELL | STRONG SELL | STRONG SELL | STRONG SELL | SHORT |
+| CHFJPY | SELL | SELL | STRONG SELL | SELL | SHORT |
+| NZDJPY | SELL | SELL | SELL | NEUTRAL | SHORT |
+| GBPUSD | STRONG SELL | SELL | SELL | BUY | SHORT |
+| EURCAD | SELL | SELL | SELL | SELL | SHORT |
+| EURAUD | BUY | BUY | SELL | SELL | LONG |
+| AUDUSD | SELL | SELL | BUY | BUY | SHORT |
+| AUDCAD | SELL | SELL | BUY | BUY | SHORT |
+| USDCHF | STRONG BUY | BUY | NEUTRAL | SELL | LONG |
+| AUDNZD | SELL | SELL | BUY | BUY | SHORT |
+| EURUSD | STRONG SELL | SELL | NEUTRAL | BUY | SHORT |
 | USDCAD | STRONG BUY | BUY | NEUTRAL | SELL | LONG |
-| NZDCAD | SELL | SELL | BUY | BUY | SHORT |
-| USDJPY | BUY | BUY | NEUTRAL | SELL | LONG |
-| AUDUSD | SELL | SELL | NEUTRAL | BUY | SHORT |
-| AUDCAD | SELL | SELL | NEUTRAL | BUY | SHORT |
-| AUDJPY | SELL | SELL | NEUTRAL | BUY | SHORT |
-| EURCHF | BUY | BUY | NEUTRAL | SELL | LONG |
-| AUDCHF | SELL | SELL | SELL | NEUTRAL | SHORT |
+| NZDUSD | SELL | SELL | NEUTRAL | BUY | SHORT |
+| AUDJPY | SELL | SELL | NEUTRAL | NEUTRAL | SHORT |
+| CADCHF | BUY | BUY | NEUTRAL | SELL | LONG |
+| EURCHF | BUY | BUY | SELL | SELL | LONG |
+| AUDCHF | SELL | SELL | BUY | BUY | SHORT |
 
 ## Crypto Watch — BTC / ETH / SOL
 
@@ -106,9 +104,9 @@
 
 | Asset | Market | Price | W1 | D1 | H4 | H1 | Direction | W1 Context |
 |---|---|---:|---|---|---|---|---|---|
-| **BTC** | COINBASE:BTCUSD | 44,828.98 | SELL | SELL | SELL | STRONG SELL | **SHORT** | ✅ SUPPORTS |
-| **ETH** | COINBASE:ETHUSD | 1,438.16 | SELL | SELL | NEUTRAL | NEUTRAL | **—** | NEUTRAL |
-| **SOL** | COINBASE:SOLUSD | 56.1100 | SELL | SELL | SELL | SELL | **SHORT** | ✅ SUPPORTS |
+| **BTC** | COINBASE:BTCUSD | 44,594.01 | SELL | SELL | SELL | SELL | **SHORT** | ✅ SUPPORTS |
+| **ETH** | COINBASE:ETHUSD | 1,425.84 | SELL | SELL | NEUTRAL | NEUTRAL | **—** | NEUTRAL |
+| **SOL** | COINBASE:SOLUSD | 55.4200 | SELL | SELL | SELL | SELL | **SHORT** | ✅ SUPPORTS |
 
 ## HTF Reversal — ξεχωριστό mode
 
@@ -117,10 +115,10 @@
 
 | # | Pair | Dir | State | D1 Zone | H4 Struct | Sweep | Reject | Displ. | H1 BRC | H1 Zone | Τιμή | Δ H1 zone | Κλεισμένο H1 (ώρα Αθήνας) | Entry | SL | TP | RR | Context score /100 | Σημείωση |
 |---:|---|---|---|---:|---|---:|---:|---:|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---|
-| 1 | **CADJPY** | SHORT | **ARMED · ΑΝΑΜΟΝΗ BREAK** | 112.134 | BEAR | ✅ | ✅ | ✅ | WAIT FOR BREAK | 111.543 | 111.784 | +24.1 pips | 18/12 00:00–01:00 | — | — | — | — | **89.8/100** | HTF αντίδραση — H1 break κοντά (1.4 ATR) |
-| 2 | **NZDCHF** | SHORT | **ARMED · ΑΝΑΜΟΝΗ BREAK** | 0.46612 | BEAR | ✅ | ✅ | ✅ | WAIT FOR BREAK | 0.46192 | 0.46327 | +13.5 pips | 18/12 00:00–01:00 | — | — | — | — | **89.3/100** | HTF αντίδραση — H1 break κοντά (1.3 ATR) |
+| 1 | **CADJPY** | SHORT | **ARMED · ΑΝΑΜΟΝΗ BREAK** | 112.134 | BEAR | ✅ | ✅ | ✅ | WAIT FOR BREAK | 111.543 | 111.671 | +12.8 pips | 18/12 06:00–07:00 | — | — | — | — | **89.8/100** | HTF αντίδραση — H1 break κοντά (0.8 ATR) |
+| 2 | **AUDCHF** | LONG | **ΑΝΑΜΟΝΗ H1 ΕΠΙΒΕΒΑΙΩΣΗΣ** | 0.55841 | BULL | ✅ | ✅ | — | RETEST | 0.55972 | 0.56002 | +3.0 pips | 18/12 06:00–07:00 | — | — | — | — | **81.2/100** | H1 retest — περιμένει confirmation |
 
-_Εκτός shortlist: WATCH 6 | INVALID 3. Δεν θεωρούνται ενεργά candidates._
+_Εκτός shortlist: WATCH 8 | INVALID 6. Δεν θεωρούνται ενεργά candidates._
 
 ### Καταστάσεις HTF Reversal
 
@@ -136,34 +134,34 @@ _Εκτός shortlist: WATCH 6 | INVALID 3. Δεν θεωρούνται ενερ
 
 | Pair | W1 | D1 | H4 | H1 | Dir | EMA | D1 Struct | H4 Struct | BRC | RR | Quality |
 |---|---|---|---|---|---|---:|---|---|---|---:|---:|
-| AUDCAD | SELL | SELL | NEUTRAL | BUY | SHORT | 2/3 | BEAR | BULL | WAIT FOR BREAK | — | 38.0 |
-| AUDCHF | SELL | SELL | SELL | NEUTRAL | SHORT | 2/3 | BULL | BULL | WAIT FOR BREAK | — | 25.5 |
-| AUDJPY | SELL | SELL | NEUTRAL | BUY | SHORT | 2/3 | BEAR | BULL | WAIT FOR BREAK | — | 34.9 |
-| AUDNZD | SELL | SELL | SELL | SELL | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
-| AUDUSD | SELL | SELL | NEUTRAL | BUY | SHORT | 2/3 | BEAR | BULL | WAIT FOR BREAK | — | 38.7 |
-| CADCHF | BUY | BUY | NEUTRAL | SELL | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
-| CADJPY | SELL | SELL | SELL | SELL | SHORT | 3/3 | BEAR | BEAR | WAIT FOR BREAK | — | 55.0 |
-| CHFJPY | SELL | SELL | NEUTRAL | BUY | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
-| EURAUD | BUY | BUY | BUY | SELL | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
-| EURCAD | SELL | SELL | NEUTRAL | BUY | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
-| EURCHF | BUY | BUY | NEUTRAL | SELL | LONG | 2/3 | BULL | BEAR | WAIT FOR BREAK | — | 28.5 |
-| EURGBP | SELL | BUY | BUY | STRONG BUY | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
-| EURJPY | SELL | SELL | SELL | NEUTRAL | SHORT | 3/3 | BEAR | BEAR | WAIT FOR BREAK | — | 54.7 |
-| EURNZD | BUY | BUY | SELL | SELL | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
-| EURUSD | STRONG SELL | SELL | NEUTRAL | BUY | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
-| GBPAUD | BUY | BUY | NEUTRAL | SELL | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
-| GBPCAD | SELL | SELL | SELL | BUY | SHORT | 3/3 | BEAR | BEAR | WAIT FOR BREAK | — | 55.0 |
-| GBPCHF | BUY | BUY | NEUTRAL | STRONG SELL | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
-| GBPJPY | SELL | SELL | SELL | SELL | SHORT | 3/3 | BEAR | BEAR | WAIT FOR BREAK | — | 55.0 |
-| GBPNZD | BUY | NEUTRAL | SELL | SELL | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
-| GBPUSD | STRONG SELL | SELL | SELL | BUY | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
-| NZDCAD | SELL | SELL | BUY | BUY | SHORT | 2/3 | BEAR | BEAR | WAIT FOR BREAK | — | 42.7 |
-| NZDCHF | SELL | BUY | NEUTRAL | NEUTRAL | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
-| NZDJPY | SELL | SELL | SELL | BUY | SHORT | 3/3 | BEAR | BEAR | WAIT FOR BREAK | — | 55.0 |
-| NZDUSD | SELL | SELL | NEUTRAL | BUY | SHORT | 2/3 | BEAR | BEAR | WAIT FOR BREAK | — | 46.7 |
-| USDCAD | STRONG BUY | BUY | NEUTRAL | SELL | LONG | 2/3 | BULL | BULL | WAIT FOR BREAK | — | 44.9 |
-| USDCHF | STRONG BUY | BUY | NEUTRAL | SELL | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
-| USDJPY | BUY | BUY | NEUTRAL | SELL | LONG | 2/3 | BULL | BEAR | WAIT FOR BREAK | — | 40.1 |
+| AUDCAD | SELL | SELL | BUY | BUY | SHORT | 2/3 | BEAR | BULL | WAIT FOR BREAK | — | 38.3 |
+| AUDCHF | SELL | SELL | BUY | BUY | SHORT | 2/3 | BULL | BULL | WAIT FOR BREAK | — | 21.7 |
+| AUDJPY | SELL | SELL | NEUTRAL | NEUTRAL | SHORT | 2/3 | BEAR | BULL | WAIT FOR BREAK | — | 34.1 |
+| AUDNZD | SELL | SELL | BUY | BUY | SHORT | 2/3 | BEAR | BULL | WAIT FOR BREAK | — | 36.9 |
+| AUDUSD | SELL | SELL | BUY | BUY | SHORT | 2/3 | BEAR | BULL | WAIT FOR BREAK | — | 39.2 |
+| CADCHF | BUY | BUY | NEUTRAL | SELL | LONG | 2/3 | BULL | BEAR | WAIT FOR BREAK | — | 31.8 |
+| CADJPY | SELL | STRONG SELL | STRONG SELL | STRONG SELL | SHORT | 3/3 | BEAR | BEAR | WAIT FOR BREAK | — | 55.0 |
+| CHFJPY | SELL | SELL | STRONG SELL | SELL | SHORT | 3/3 | BEAR | BULL | WAIT FOR BREAK | — | 53.8 |
+| EURAUD | BUY | BUY | SELL | SELL | LONG | 2/3 | BULL | BEAR | WAIT FOR BREAK | — | 39.3 |
+| EURCAD | SELL | SELL | SELL | SELL | SHORT | 3/3 | BULL | BEAR | WAIT FOR BREAK | — | 39.7 |
+| EURCHF | BUY | BUY | SELL | SELL | LONG | 2/3 | BULL | BEAR | WAIT FOR BREAK | — | 26.1 |
+| EURGBP | SELL | BUY | BUY | BUY | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
+| EURJPY | STRONG SELL | STRONG SELL | STRONG SELL | STRONG SELL | SHORT | 3/3 | BEAR | BEAR | WAIT FOR BREAK | — | 55.0 |
+| EURNZD | BUY | NEUTRAL | SELL | SELL | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
+| EURUSD | STRONG SELL | SELL | NEUTRAL | BUY | SHORT | 2/3 | BEAR | BULL | WAIT FOR BREAK | — | 36.4 |
+| GBPAUD | BUY | BUY | SELL | STRONG SELL | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
+| GBPCAD | SELL | SELL | STRONG SELL | SELL | SHORT | 3/3 | BEAR | BEAR | WAIT FOR BREAK | — | 55.0 |
+| GBPCHF | BUY | BUY | SELL | STRONG SELL | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
+| GBPJPY | SELL | STRONG SELL | STRONG SELL | STRONG SELL | SHORT | 3/3 | BEAR | BEAR | WAIT FOR BREAK | — | 55.0 |
+| GBPNZD | BUY | SELL | SELL | STRONG SELL | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
+| GBPUSD | STRONG SELL | SELL | SELL | BUY | SHORT | 2/3 | BEAR | BEAR | WAIT FOR BREAK | — | 47.7 |
+| NZDCAD | SELL | SELL | BUY | STRONG BUY | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
+| NZDCHF | SELL | BUY | BUY | BUY | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
+| NZDJPY | SELL | SELL | SELL | NEUTRAL | SHORT | 3/3 | BEAR | BULL | WAIT FOR BREAK | — | 51.7 |
+| NZDUSD | SELL | SELL | NEUTRAL | BUY | SHORT | 2/3 | BEAR | MIXED | WAIT FOR BREAK | — | 35.5 |
+| USDCAD | STRONG BUY | BUY | NEUTRAL | SELL | LONG | 2/3 | BULL | BEAR | WAIT FOR BREAK | — | 36.0 |
+| USDCHF | STRONG BUY | BUY | NEUTRAL | SELL | LONG | 2/3 | BULL | BEAR | WAIT FOR BREAK | — | 37.4 |
+| USDJPY | BUY | BUY | SELL | SELL | — | 0/3 | N/A | N/A | WAIT | — | 0.0 |
 
 ## Πώς διαβάζεται
 

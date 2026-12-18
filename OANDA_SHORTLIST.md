@@ -1,6 +1,6 @@
 # OANDA — Top 5 προς έλεγχο
 
-**Δημιουργήθηκε:** 18/12/2026 01:38 (ώρα Ελλάδας)
+**Δημιουργήθηκε:** 18/12/2026 07:19 (ώρα Ελλάδας)
 
 **Υποψήφια:** 5 από 28 ζευγάρια
 
@@ -10,11 +10,11 @@
 
 | # | Ζευγάρι | Κατεύθυνση ελέγχου | Ranking /100 | W1 | D1 | H4 | H1 | EMA50 TV | ADX H4 | ADX H1 | Προηγούμενο H1 OANDA (Αθήνα) | OANDA update |
 |---:|---|---|---:|---|---|---|---|---|---:|---:|---|---|
-| 1 | **GBPJPY** | SHORT (WATCH ONLY) | 56.7 | SELL | SELL | SELL | SELL | 3/3 verified fields | 41.2 | 29.8 | 18/12 00:00 | RECENT |
-| 2 | **EURGBP** | LONG (WATCH ONLY) | 50.6 | SELL | BUY | BUY | STRONG BUY | 3/3 verified fields | 29.8 | 38.1 | 18/12 00:00 | RECENT |
-| 3 | **CADJPY** | SHORT (WATCH ONLY) | 48.8 | SELL | SELL | SELL | SELL | 3/3 verified fields | 22.3 | 14.8 | 18/12 00:00 | RECENT |
-| 4 | **EURJPY** | SHORT (WATCH ONLY) | 42.3 | SELL | SELL | SELL | NEUTRAL | 3/3 verified fields | 22.0 | 23.7 | 18/12 00:00 | RECENT |
-| 5 | **AUDNZD** | SHORT (WATCH ONLY) | 42.1 | SELL | SELL | SELL | SELL | 2/3 verified fields | 37.3 | 32.6 | 18/12 00:00 | RECENT |
+| 1 | **GBPJPY** | SHORT (WATCH ONLY) | 66.4 | SELL | STRONG SELL | STRONG SELL | STRONG SELL | 3/3 verified fields | 42.9 | 29.9 | 18/12 06:00 | RECENT |
+| 2 | **EURJPY** | SHORT (WATCH ONLY) | 65.8 | STRONG SELL | STRONG SELL | STRONG SELL | STRONG SELL | 3/3 verified fields | 23.0 | 21.9 | 18/12 06:00 | RECENT |
+| 3 | **CADJPY** | SHORT (WATCH ONLY) | 65.7 | SELL | STRONG SELL | STRONG SELL | STRONG SELL | 3/3 verified fields | 23.9 | 18.9 | 18/12 06:00 | RECENT |
+| 4 | **GBPCAD** | SHORT (WATCH ONLY) | 62.2 | SELL | SELL | STRONG SELL | SELL | 3/3 verified fields | 40.9 | 32.9 | 18/12 06:00 | RECENT |
+| 5 | **EURGBP** | LONG (WATCH ONLY) | 48.8 | SELL | BUY | BUY | BUY | 3/3 verified fields | 31.6 | 44.2 | 18/12 06:00 | RECENT |
 
 Η λίστα είναι υποψήφια για χειροκίνητο τελικό έλεγχο μόνο αυτών των γραφημάτων. Δεν προκύπτουν Entry/SL/TP χωρίς ανεξάρτητη επιβεβαίωση πραγματικών OHLC, BRC, spread και ειδήσεων.
 Κατά το Σαββατοκύριακο οι Forex ενδείξεις μπορεί να αντανακλούν το κλείσιμο της Παρασκευής.
