@@ -1,6 +1,6 @@
 # OANDA — Top 5 προς έλεγχο
 
-**Δημιουργήθηκε:** 19/12/2026 03:16 (ώρα Ελλάδας)
+**Δημιουργήθηκε:** 19/12/2026 08:21 (ώρα Ελλάδας)
 
 **Υποψήφια:** 5 από 28 ζευγάρια
 
@@ -10,11 +10,11 @@
 
 | # | Ζευγάρι | Κατεύθυνση ελέγχου | Ranking /100 | W1 | D1 | H4 | H1 | EMA50 TV | ADX H4 | ADX H1 | Προηγούμενο H1 OANDA (Αθήνα) | OANDA update |
 |---:|---|---|---:|---|---|---|---|---|---:|---:|---|---|
-| 1 | **EURJPY** | SHORT (WATCH ONLY) | 65.4 | STRONG SELL | STRONG SELL | STRONG SELL | STRONG SELL | 3/3 verified fields | 27.2 | 17.1 | 18/12 22:00 | RECENT |
-| 2 | **GBPCAD** | SHORT (WATCH ONLY) | 64.2 | SELL | STRONG SELL | STRONG SELL | SELL | 3/3 verified fields | 39.5 | 22.7 | 18/12 22:00 | RECENT |
-| 3 | **EURUSD** | SHORT (WATCH ONLY) | 62.6 | STRONG SELL | STRONG SELL | STRONG SELL | SELL | 3/3 verified fields | 26.0 | 30.1 | 18/12 22:00 | RECENT |
-| 4 | **EURGBP** | SHORT (WATCH ONLY) | 61.4 | SELL | SELL | STRONG SELL | STRONG SELL | 3/3 verified fields | 27.4 | 32.9 | 18/12 22:00 | RECENT |
-| 5 | **EURCAD** | SHORT (WATCH ONLY) | 61.0 | SELL | STRONG SELL | STRONG SELL | SELL | 3/3 verified fields | 23.0 | 36.2 | 18/12 22:00 | RECENT |
+| 1 | **EURJPY** | SHORT (WATCH ONLY) | 65.4 | STRONG SELL | STRONG SELL | STRONG SELL | STRONG SELL | 3/3 verified fields | 27.2 | 17.1 | 18/12 22:00 | STALE |
+| 2 | **GBPCAD** | SHORT (WATCH ONLY) | 64.2 | SELL | STRONG SELL | STRONG SELL | SELL | 3/3 verified fields | 39.5 | 22.7 | 18/12 22:00 | STALE |
+| 3 | **EURUSD** | SHORT (WATCH ONLY) | 62.6 | STRONG SELL | STRONG SELL | STRONG SELL | SELL | 3/3 verified fields | 26.0 | 30.1 | 18/12 22:00 | STALE |
+| 4 | **EURGBP** | SHORT (WATCH ONLY) | 61.4 | SELL | SELL | STRONG SELL | STRONG SELL | 3/3 verified fields | 27.4 | 32.9 | 18/12 22:00 | STALE |
+| 5 | **EURCAD** | SHORT (WATCH ONLY) | 61.0 | SELL | STRONG SELL | STRONG SELL | SELL | 3/3 verified fields | 23.0 | 36.2 | 18/12 22:00 | STALE |
 
 Η λίστα είναι υποψήφια για χειροκίνητο τελικό έλεγχο μόνο αυτών των γραφημάτων. Δεν προκύπτουν Entry/SL/TP χωρίς ανεξάρτητη επιβεβαίωση πραγματικών OHLC, BRC, spread και ειδήσεων.
 Κατά το Σαββατοκύριακο οι Forex ενδείξεις μπορεί να αντανακλούν το κλείσιμο της Παρασκευής.
