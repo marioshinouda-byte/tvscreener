@@ -1,6 +1,6 @@
 # Latest Forex Scan
 
-**Τελευταία ενημέρωση:** 19/12/2026 23:15 (Europe/Athens)
+**Τελευταία ενημέρωση:** 20/12/2026 01:53 (Europe/Athens)
 
 **Pairs:** 28  |  **Aligned:** 0  |  **A+ READY:** 0
 
@@ -33,7 +33,7 @@
 | EURJPY | YF-STALE |
 | EURCHF | YF-STALE |
 | EURCAD | YF-STALE |
-| EURAUD | YF-STALE |
+| EURAUD | N/A |
 | EURNZD | YF-STALE |
 | GBPJPY | YF-STALE |
 | GBPCHF | YF-STALE |
@@ -45,14 +45,14 @@
 | AUDCAD | YF-STALE |
 | AUDNZD | YF-STALE |
 | NZDJPY | YF-STALE |
-| NZDCHF | N/A |
+| NZDCHF | YF-STALE |
 | NZDCAD | YF-STALE |
 | CADJPY | YF-STALE |
 | CADCHF | YF-STALE |
 | CHFJPY | YF-STALE |
 
 
-> ⚠️ YF-STALE: 27 ζευγάρια (EURUSD, GBPUSD, USDJPY, USDCHF, USDCAD, AUDUSD, NZDUSD, EURGBP, EURJPY, EURCHF, EURCAD, EURAUD, EURNZD, GBPJPY, GBPCHF, GBPCAD, GBPAUD, GBPNZD, AUDJPY, AUDCHF, AUDCAD, AUDNZD, NZDJPY, NZDCAD, CADJPY, CADCHF, CHFJPY) έχουν μη έγκυρο/παλιό κλεισμένο H1 (όριο 4 ώρες). Δεν παράγονται σήματα από παλιά δεδομένα.
+> ⚠️ YF-STALE: 27 ζευγάρια (EURUSD, GBPUSD, USDJPY, USDCHF, USDCAD, AUDUSD, NZDUSD, EURGBP, EURJPY, EURCHF, EURCAD, EURNZD, GBPJPY, GBPCHF, GBPCAD, GBPAUD, GBPNZD, AUDJPY, AUDCHF, AUDCAD, AUDNZD, NZDJPY, NZDCHF, NZDCAD, CADJPY, CADCHF, CHFJPY) έχουν μη έγκυρο/παλιό κλεισμένο H1 (όριο 4 ώρες). Δεν παράγονται σήματα από παλιά δεδομένα.
 
 Κανένα A+ READY στο τρέχον scan.
 
@@ -93,9 +93,9 @@
 
 | Asset | Market | Price | W1 | D1 | H4 | H1 | Direction | W1 Context |
 |---|---|---:|---|---|---|---|---|---|
-| **BTC** | COINBASE:BTCUSD | 47,187.66 | SELL | SELL | BUY | STRONG BUY | **—** | NEUTRAL |
-| **ETH** | COINBASE:ETHUSD | 1,557.40 | SELL | NEUTRAL | BUY | BUY | **—** | NEUTRAL |
-| **SOL** | COINBASE:SOLUSD | 60.2100 | SELL | SELL | BUY | STRONG BUY | **—** | NEUTRAL |
+| **BTC** | COINBASE:BTCUSD | 47,066.69 | SELL | SELL | BUY | BUY | **—** | NEUTRAL |
+| **ETH** | COINBASE:ETHUSD | 1,564.74 | SELL | NEUTRAL | BUY | STRONG BUY | **—** | NEUTRAL |
+| **SOL** | COINBASE:SOLUSD | 60.3300 | SELL | SELL | BUY | BUY | **—** | NEUTRAL |
 
 ## HTF Reversal — ξεχωριστό mode
 
