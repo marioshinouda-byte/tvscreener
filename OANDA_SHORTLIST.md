@@ -1,6 +1,6 @@
 # OANDA — Top 5 προς έλεγχο
 
-**Δημιουργήθηκε:** 21/12/2026 01:32 (ώρα Ελλάδας)
+**Δημιουργήθηκε:** 21/12/2026 07:37 (ώρα Ελλάδας)
 
 **Υποψήφια:** 5 από 28 ζευγάρια
 
@@ -10,11 +10,11 @@
 
 | # | Ζευγάρι | Κατεύθυνση ελέγχου | Ranking /100 | W1 | D1 | H4 | H1 | EMA50 TV | ADX H4 | ADX H1 | Προηγούμενο H1 OANDA (Αθήνα) | OANDA update |
 |---:|---|---|---:|---|---|---|---|---|---:|---:|---|---|
-| 1 | **GBPCAD** | SHORT (WATCH ONLY) | 64.4 | SELL | STRONG SELL | STRONG SELL | SELL | 3/3 verified fields | 39.6 | 22.4 | 21/12 00:00 | RECENT |
-| 2 | **EURJPY** | SHORT (WATCH ONLY) | 57.4 | SELL | SELL | STRONG SELL | SELL | 3/3 verified fields | 28.5 | 19.0 | 21/12 00:00 | RECENT |
-| 3 | **EURCAD** | SHORT (WATCH ONLY) | 57.3 | SELL | STRONG SELL | SELL | SELL | 3/3 verified fields | 25.2 | 38.3 | 21/12 00:00 | RECENT |
-| 4 | **GBPUSD** | SHORT (WATCH ONLY) | 55.0 | SELL | SELL | SELL | SELL | 3/3 verified fields | 46.9 | 15.6 | 21/12 00:00 | RECENT |
-| 5 | **EURUSD** | SHORT (WATCH ONLY) | 53.2 | SELL | SELL | SELL | SELL | 3/3 verified fields | 26.6 | 31.1 | 21/12 00:00 | RECENT |
+| 1 | **GBPCAD** | SHORT (WATCH ONLY) | 64.0 | SELL | STRONG SELL | STRONG SELL | SELL | 3/3 verified fields | 39.9 | 24.0 | 21/12 06:00 | RECENT |
+| 2 | **EURCAD** | SHORT (WATCH ONLY) | 60.1 | SELL | STRONG SELL | SELL | STRONG SELL | 3/3 verified fields | 27.3 | 43.8 | 21/12 06:00 | RECENT |
+| 3 | **USDJPY** | LONG (WATCH ONLY) | 56.2 | BUY | BUY | BUY | BUY | 3/3 verified fields | 29.3 | 14.6 | 21/12 06:00 | RECENT |
+| 4 | **GBPUSD** | SHORT (WATCH ONLY) | 52.0 | SELL | SELL | SELL | SELL | 3/3 verified fields | 46.2 | 14.0 | 21/12 06:00 | RECENT |
+| 5 | **EURUSD** | SHORT (WATCH ONLY) | 51.1 | SELL | SELL | SELL | SELL | 3/3 verified fields | 27.2 | 24.4 | 21/12 06:00 | RECENT |
 
 Η λίστα είναι υποψήφια για χειροκίνητο τελικό έλεγχο μόνο αυτών των γραφημάτων. Δεν προκύπτουν Entry/SL/TP χωρίς ανεξάρτητη επιβεβαίωση πραγματικών OHLC, BRC, spread και ειδήσεων.
 Κατά το Σαββατοκύριακο οι Forex ενδείξεις μπορεί να αντανακλούν το κλείσιμο της Παρασκευής.
