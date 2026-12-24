@@ -1,11 +1,13 @@
 {
   "week": "2026-W52",
   "top5": [
-    "CHFJPY",
     "EURCAD",
     "GBPCAD",
     "GBPUSD",
-    "EURUSD"
+    "EURUSD",
+    "GBPCHF"
   ],
-  "hot_new": []
+  "hot_new": [
+    "GBPNZD"
+  ]
 }
