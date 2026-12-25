@@ -1,6 +1,6 @@
 # Latest Forex Scan
 
-**Τελευταία ενημέρωση:** 25/12/2026 19:43 (Europe/Athens)
+**Τελευταία ενημέρωση:** 26/12/2026 00:52 (Europe/Athens)
 
 **Pairs:** 28  |  **Aligned:** 0  |  **A+ READY:** 0
 
@@ -93,9 +93,9 @@
 
 | Asset | Market | Price | W1 | D1 | H4 | H1 | Direction | W1 Context |
 |---|---|---:|---|---|---|---|---|---|
-| **BTC** | COINBASE:BTCUSD | 49,322.24 | SELL | NEUTRAL | BUY | NEUTRAL | **—** | NEUTRAL |
-| **ETH** | COINBASE:ETHUSD | 1,567.41 | SELL | BUY | BUY | NEUTRAL | **—** | NEUTRAL |
-| **SOL** | COINBASE:SOLUSD | 60.7800 | SELL | NEUTRAL | BUY | NEUTRAL | **—** | NEUTRAL |
+| **BTC** | COINBASE:BTCUSD | 49,781.62 | SELL | NEUTRAL | BUY | BUY | **—** | NEUTRAL |
+| **ETH** | COINBASE:ETHUSD | 1,586.16 | SELL | BUY | BUY | BUY | **LONG** | ⚠️ OPPOSES |
+| **SOL** | COINBASE:SOLUSD | 61.2400 | SELL | NEUTRAL | BUY | BUY | **—** | NEUTRAL |
 
 ## HTF Reversal — ξεχωριστό mode
 
