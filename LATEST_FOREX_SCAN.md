@@ -1,6 +1,6 @@
 # Latest Forex Scan
 
-**Τελευταία ενημέρωση:** 25/12/2026 04:34 (Europe/Athens)
+**Τελευταία ενημέρωση:** 25/12/2026 12:27 (Europe/Athens)
 
 **Pairs:** 28  |  **Aligned:** 0  |  **A+ READY:** 0
 
@@ -41,7 +41,7 @@
 | GBPAUD | TV-REF-STALE |
 | GBPNZD | TV-REF-STALE |
 | AUDJPY | TV-REF-STALE |
-| AUDCHF | N/A |
+| AUDCHF | TV-REF-STALE |
 | AUDCAD | TV-REF-STALE |
 | AUDNZD | TV-REF-STALE |
 | NZDJPY | TV-REF-STALE |
@@ -90,9 +90,9 @@
 
 | Asset | Market | Price | W1 | D1 | H4 | H1 | Direction | W1 Context |
 |---|---|---:|---|---|---|---|---|---|
-| **BTC** | COINBASE:BTCUSD | 49,548.11 | SELL | NEUTRAL | BUY | BUY | **—** | NEUTRAL |
-| **ETH** | COINBASE:ETHUSD | 1,568.04 | SELL | NEUTRAL | STRONG BUY | BUY | **—** | NEUTRAL |
-| **SOL** | COINBASE:SOLUSD | 61.5500 | SELL | NEUTRAL | BUY | BUY | **—** | NEUTRAL |
+| **BTC** | COINBASE:BTCUSD | 50,481.65 | SELL | NEUTRAL | BUY | STRONG BUY | **—** | NEUTRAL |
+| **ETH** | COINBASE:ETHUSD | 1,605.28 | SELL | BUY | STRONG BUY | STRONG BUY | **LONG** | ⚠️ OPPOSES |
+| **SOL** | COINBASE:SOLUSD | 62.2100 | SELL | NEUTRAL | BUY | STRONG BUY | **—** | NEUTRAL |
 
 ## HTF Reversal — ξεχωριστό mode
 
