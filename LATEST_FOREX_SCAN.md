@@ -1,6 +1,6 @@
 # Latest Forex Scan
 
-**Τελευταία ενημέρωση:** 25/12/2026 12:27 (Europe/Athens)
+**Τελευταία ενημέρωση:** 25/12/2026 19:43 (Europe/Athens)
 
 **Pairs:** 28  |  **Aligned:** 0  |  **A+ READY:** 0
 
@@ -22,34 +22,37 @@
 
 | Ζευγάρι | Κατάσταση πηγής |
 |---|---|
-| EURUSD | TV-REF-STALE |
-| GBPUSD | TV-REF-STALE |
-| USDJPY | TV-REF-STALE |
-| USDCHF | TV-REF-STALE |
+| EURUSD | YF-STALE |
+| GBPUSD | YF-STALE |
+| USDJPY | YF-STALE |
+| USDCHF | YF-STALE |
 | USDCAD | TV-REF-STALE |
 | AUDUSD | TV-REF-STALE |
 | NZDUSD | TV-REF-STALE |
-| EURGBP | TV-REF-STALE |
+| EURGBP | YF-STALE |
 | EURJPY | TV-REF-STALE |
-| EURCHF | TV-REF-STALE |
+| EURCHF | YF-STALE |
 | EURCAD | TV-REF-STALE |
 | EURAUD | TV-REF-STALE |
 | EURNZD | TV-REF-STALE |
-| GBPJPY | TV-REF-STALE |
+| GBPJPY | YF-STALE |
 | GBPCHF | TV-REF-STALE |
 | GBPCAD | TV-REF-STALE |
 | GBPAUD | TV-REF-STALE |
 | GBPNZD | TV-REF-STALE |
-| AUDJPY | TV-REF-STALE |
+| AUDJPY | YF-STALE |
 | AUDCHF | TV-REF-STALE |
 | AUDCAD | TV-REF-STALE |
 | AUDNZD | TV-REF-STALE |
-| NZDJPY | TV-REF-STALE |
+| NZDJPY | YF-STALE |
 | NZDCHF | TV-REF-STALE |
 | NZDCAD | TV-REF-STALE |
-| CADJPY | TV-REF-STALE |
+| CADJPY | YF-STALE |
 | CADCHF | TV-REF-STALE |
-| CHFJPY | TV-REF-STALE |
+| CHFJPY | YF-STALE |
+
+
+> ⚠️ YF-STALE: 11 ζευγάρια (EURUSD, GBPUSD, USDJPY, USDCHF, EURGBP, EURCHF, GBPJPY, AUDJPY, NZDJPY, CADJPY, CHFJPY) έχουν μη έγκυρο/παλιό κλεισμένο H1 (όριο 4 ώρες). Δεν παράγονται σήματα από παλιά δεδομένα.
 
 Κανένα A+ READY στο τρέχον scan.
 
@@ -90,9 +93,9 @@
 
 | Asset | Market | Price | W1 | D1 | H4 | H1 | Direction | W1 Context |
 |---|---|---:|---|---|---|---|---|---|
-| **BTC** | COINBASE:BTCUSD | 50,481.65 | SELL | NEUTRAL | BUY | STRONG BUY | **—** | NEUTRAL |
-| **ETH** | COINBASE:ETHUSD | 1,605.28 | SELL | BUY | STRONG BUY | STRONG BUY | **LONG** | ⚠️ OPPOSES |
-| **SOL** | COINBASE:SOLUSD | 62.2100 | SELL | NEUTRAL | BUY | STRONG BUY | **—** | NEUTRAL |
+| **BTC** | COINBASE:BTCUSD | 49,322.24 | SELL | NEUTRAL | BUY | NEUTRAL | **—** | NEUTRAL |
+| **ETH** | COINBASE:ETHUSD | 1,567.41 | SELL | BUY | BUY | NEUTRAL | **—** | NEUTRAL |
+| **SOL** | COINBASE:SOLUSD | 60.7800 | SELL | NEUTRAL | BUY | NEUTRAL | **—** | NEUTRAL |
 
 ## HTF Reversal — ξεχωριστό mode
 
