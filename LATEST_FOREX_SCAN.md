@@ -1,6 +1,6 @@
 # Latest Forex Scan
 
-**Τελευταία ενημέρωση:** 26/12/2026 00:52 (Europe/Athens)
+**Τελευταία ενημέρωση:** 26/12/2026 04:58 (Europe/Athens)
 
 **Pairs:** 28  |  **Aligned:** 0  |  **A+ READY:** 0
 
@@ -26,33 +26,33 @@
 | GBPUSD | YF-STALE |
 | USDJPY | YF-STALE |
 | USDCHF | YF-STALE |
-| USDCAD | TV-REF-STALE |
-| AUDUSD | TV-REF-STALE |
-| NZDUSD | TV-REF-STALE |
+| USDCAD | YF-STALE |
+| AUDUSD | YF-STALE |
+| NZDUSD | YF-STALE |
 | EURGBP | YF-STALE |
-| EURJPY | TV-REF-STALE |
+| EURJPY | YF-STALE |
 | EURCHF | YF-STALE |
-| EURCAD | TV-REF-STALE |
-| EURAUD | TV-REF-STALE |
-| EURNZD | TV-REF-STALE |
+| EURCAD | YF-STALE |
+| EURAUD | YF-STALE |
+| EURNZD | YF-STALE |
 | GBPJPY | YF-STALE |
-| GBPCHF | TV-REF-STALE |
-| GBPCAD | TV-REF-STALE |
-| GBPAUD | TV-REF-STALE |
-| GBPNZD | TV-REF-STALE |
+| GBPCHF | YF-STALE |
+| GBPCAD | YF-STALE |
+| GBPAUD | YF-STALE |
+| GBPNZD | YF-STALE |
 | AUDJPY | YF-STALE |
-| AUDCHF | TV-REF-STALE |
-| AUDCAD | TV-REF-STALE |
-| AUDNZD | TV-REF-STALE |
+| AUDCHF | YF-STALE |
+| AUDCAD | YF-STALE |
+| AUDNZD | YF-STALE |
 | NZDJPY | YF-STALE |
-| NZDCHF | TV-REF-STALE |
-| NZDCAD | TV-REF-STALE |
+| NZDCHF | YF-STALE |
+| NZDCAD | YF-STALE |
 | CADJPY | YF-STALE |
-| CADCHF | TV-REF-STALE |
+| CADCHF | YF-STALE |
 | CHFJPY | YF-STALE |
 
 
-> ⚠️ YF-STALE: 11 ζευγάρια (EURUSD, GBPUSD, USDJPY, USDCHF, EURGBP, EURCHF, GBPJPY, AUDJPY, NZDJPY, CADJPY, CHFJPY) έχουν μη έγκυρο/παλιό κλεισμένο H1 (όριο 4 ώρες). Δεν παράγονται σήματα από παλιά δεδομένα.
+> ⚠️ YF-STALE: 28 ζευγάρια (EURUSD, GBPUSD, USDJPY, USDCHF, USDCAD, AUDUSD, NZDUSD, EURGBP, EURJPY, EURCHF, EURCAD, EURAUD, EURNZD, GBPJPY, GBPCHF, GBPCAD, GBPAUD, GBPNZD, AUDJPY, AUDCHF, AUDCAD, AUDNZD, NZDJPY, NZDCHF, NZDCAD, CADJPY, CADCHF, CHFJPY) έχουν μη έγκυρο/παλιό κλεισμένο H1 (όριο 4 ώρες). Δεν παράγονται σήματα από παλιά δεδομένα.
 
 Κανένα A+ READY στο τρέχον scan.
 
@@ -93,9 +93,9 @@
 
 | Asset | Market | Price | W1 | D1 | H4 | H1 | Direction | W1 Context |
 |---|---|---:|---|---|---|---|---|---|
-| **BTC** | COINBASE:BTCUSD | 49,781.62 | SELL | NEUTRAL | BUY | BUY | **—** | NEUTRAL |
-| **ETH** | COINBASE:ETHUSD | 1,586.16 | SELL | BUY | BUY | BUY | **LONG** | ⚠️ OPPOSES |
-| **SOL** | COINBASE:SOLUSD | 61.2400 | SELL | NEUTRAL | BUY | BUY | **—** | NEUTRAL |
+| **BTC** | COINBASE:BTCUSD | 49,516.54 | SELL | SELL | BUY | NEUTRAL | **—** | NEUTRAL |
+| **ETH** | COINBASE:ETHUSD | 1,571.10 | SELL | NEUTRAL | BUY | SELL | **—** | NEUTRAL |
+| **SOL** | COINBASE:SOLUSD | 60.5400 | SELL | SELL | BUY | SELL | **—** | NEUTRAL |
 
 ## HTF Reversal — ξεχωριστό mode
 
