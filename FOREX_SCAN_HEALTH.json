@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "status": "completed",
-  "completed_at": "2026-12-29T01:52:26.386778+00:00",
-  "run_id": "52428463844",
-  "trigger": "schedule",
-  "report_sha256": "ecbac3ac560b4660f10d3f8bc0d5e55bd9c7ea9b2827abbca1eeaea3d0297e45",
+  "completed_at": "2026-12-29T09:18:44.668329+00:00",
+  "run_id": "52489602282",
+  "trigger": "workflow_dispatch",
+  "report_sha256": "4408940ecdef99eec877c0ef99d0f27d8325b5936131dad6622707ff2a20926d",
   "source_sha256": "1182deb5b7405602b109eeacb6596b61e80953af6fa9553f1c72e645cf1376c3"
 }
