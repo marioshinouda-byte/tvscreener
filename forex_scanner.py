@@ -1972,6 +1972,103 @@ def fmt_check(value: bool) -> str:
     return "✅" if value else "—"
 
 
+def simple_trend_summary(results: list[PairScan], now: datetime) -> list[str]:
+    """Presentation only: never recalculate or promote a trading signal."""
+    verified = [r for r in results if r.candles == "YF+OANDA-H1"]
+    ranked = candidates(results)
+    ready = [r for r in ranked
+             if r.setup_grade == "A+ READY" and r.brc_status == "READY" and r.rr_pass]
+    blocked = [r for r in ranked if r.brc_status == "TV UNVERIFIED"
+               or (r.brc_status == "READY" and r not in ready)]
+    waiting = [r for r in ranked if r not in ready and r not in blocked]
+    # Show the most advanced valid BRC stages first; retain the engine's
+    # quality ranking within each stage. The weekly list remains in details.
+    stage_priority = {"RETEST": 0, "BREAK": 1, "WAIT FOR BREAK": 2,
+                      "WAIT NEW RETEST": 3, "WAIT": 4}
+    waiting.sort(key=lambda r: (stage_priority.get(r.brc_status, 9),
+                                -r.quality_score, r.pair))
+    shown = ready + waiting[:5] + blocked
+    reversals = reversal_candidates(results)
+    reversal_ready = [r for r in reversals if r.reversal.status == "READY"]
+    lines = [
+        "# Forex Scanner — απλή εικόνα",
+        "",
+        f"**Τελευταία ενημέρωση:** {now:%d/%m/%Y %H:%M} (ώρα Ελλάδας)",
+        "",
+        f"**{len(results)} ζευγάρια ελέγχθηκαν · {len(ready)} A+ READY · "
+        f"{len(waiting)} σε αναμονή · {len(results) - len(verified)} μη επαληθευμένα δεδομένα**",
+        "",
+        "## Trend — Break → Retest → Confirmation",
+        "",
+        "Όλα τα A+ READY, έως 5 ζευγάρια σε αναμονή και όσα έχουν ολοκληρωμένο BRC αλλά μπλοκάρονται από φίλτρα.",
+        "",
+    ]
+    if not ready:
+        lines += ["**🟢 A+ READY: κανένα.**", ""]
+    if shown:
+        lines += [
+            "| Ζευγάρι | Κατεύθυνση | Δομή D1 | Break | Retest | Confirmation | Κατάσταση |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        for r in shown:
+            direction = {"LONG": "BUY", "SHORT": "SELL"}.get(r.direction, "—")
+            daily = {"BULL": "Ανοδική", "BEAR": "Πτωτική",
+                     "RANGE": "Πλάγια", "MIXED": "Μικτή"}.get(r.d1_structure, "—")
+            stage = r.brc_status
+            if stage == "TV UNVERIFIED":
+                b, ret, conf = "✅", "✅", "⚠️ TV"
+                status = "🔴 Μη επαληθευμένο TV"
+            elif stage == "READY":
+                b = ret = conf = "✅"
+                status = "🟢 A+ READY" if r in ready else "🔴 Δεν πέρασε τα φίλτρα"
+            elif stage == "RETEST":
+                b, ret, conf = "✅", "✅", "⏳"
+                status = "🟡 Αναμονή confirmation"
+            elif stage == "BREAK":
+                b, ret, conf = "✅", "⏳", "—"
+                status = "🟡 Αναμονή retest"
+            elif stage == "WAIT NEW RETEST":
+                b, ret, conf = "↻", "—", "—"
+                status = "🟡 Αναμονή νέου setup"
+            elif stage == "WAIT FOR BREAK":
+                b, ret, conf = "⏳", "—", "—"
+                status = "🟡 Αναμονή break"
+            else:
+                b = ret = conf = "—"
+                status = "🟡 Αναμονή έγκυρου setup"
+            lines.append(f"| **{r.pair}** | {direction} | {daily} | {b} | {ret} | {conf} | {status} |")
+    else:
+        lines.append("Δεν υπάρχουν επαληθευμένοι υποψήφιοι.")
+    lines.append("")
+    if ready:
+        lines += ["### Επίπεδα μόνο για A+ READY", "",
+                  "| Ζευγάρι | Entry | SL | TP | RR | Κλεισμένο H1 (ώρα Ελλάδας) |",
+                  "|---|---:|---:|---:|---:|---|"]
+        for r in ready:
+            lines.append(
+                f"| {r.pair} | {fmt_price(r.pair, r.entry)} | {fmt_price(r.pair, r.stop_loss)} | "
+                f"{fmt_price(r.pair, r.take_profit)} | {fmt_rr(r.rr, r.rr_pass)} | "
+                f"{fmt_h1_closed_at(r.h1_closed_at)} |"
+            )
+        lines.append("")
+    other = len(results) - len(ranked)
+    if other:
+        lines += [f"🔴 Εκτός Trend shortlist: {other} (χωρίς κοινή κατεύθυνση ή επαληθευμένα δεδομένα).", ""]
+    if ENABLE_HTF_REVERSAL:
+        lines += [f"**HTF Reversal (ξεχωριστό):** {len(reversal_ready)} READY · "
+                  f"{len(reversals)} υποψήφιοι. " +
+                  (f"READY: {', '.join(r.pair for r in reversal_ready)}." if reversal_ready else "") , ""]
+    lines += [
+        "**Υπόμνημα:** 🟢 Πέρασε όλα τα φίλτρα · 🟡 Αναμονή, όχι είσοδος · 🔴 Μπλοκαρισμένο/εκτός shortlist.",
+        "",
+        "Το D1 δείχνει τη δομή της τιμής, όχι μόνο τη φορά του EMA. "
+        "Το ✅ στο BRC δηλώνει στάδιο, όχι τελικό σήμα. Trend READY απαιτεί και ανεξάρτητη διασταύρωση TradingView. "
+        "Η τελική αξιολόγηση παραμένει χειροκίνητη.",
+        "",
+    ]
+    return lines
+
+
 def write_markdown(
     results: list[PairScan],
     crypto_results: Optional[list[CryptoScan]] = None,
@@ -2258,7 +2355,12 @@ def write_markdown(
         "",
     ]
 
-    Path(path).write_text("\n".join(lines), encoding="utf-8")
+    # Keep every existing diagnostic and the weekly/crypto/reversal reports,
+    # but collapse the full detail under the new concise front page.
+    detailed_lines = ["## Αναλυτική αναφορά", *lines[1:]]
+    summary = simple_trend_summary(results, now)
+    summary += ["<details>", "<summary>Αναλυτικά: όλα τα ζευγάρια, φίλτρα, Weekly Top 5, Crypto και HTF Reversal</summary>", "", *detailed_lines, "", "</details>", ""]
+    Path(path).write_text("\n".join(summary), encoding="utf-8")
 
 
 def print_results(results: list[PairScan]) -> None:
