@@ -1,28 +1,8 @@
 name: Run Forex Scanner
 
+# Automatic scans and report publication paused at the user's request.
 on:
   workflow_dispatch:
-  schedule:
-    # Run hourly, shortly after the H1 candle closes.
-    # GitHub schedule is best-effort; minute :17 avoids the top-of-hour peak.
-    - cron: "17 * * * *"
-  push:
-    branches: [main]
-    paths:
-      - "forex_scanner.py"
-      - "market_data_quality.py"
-      - "tradingview_gate.py"
-      - "TRADINGVIEW_BRC_VERIFIED.json"
-      - "tests/unit/test_forex_scan_tv_gate.py"
-      - "tests/unit/test_market_data_quality.py"
-      - "tests/unit/test_weekly_forex_watchlist.py"
-      - "tests/unit/test_forex_scanner_reversal.py"
-      - "requirements.txt"
-      - "tests/unit/test_forex_scanner_reliability.py"
-      - "tests/unit/test_forex_scan_schedule.py"
-      - "scripts/forex_scan_schedule.py"
-      - "SCAN_REQUEST.json"
-      - ".github/workflows/forex-scanner.yml"
 
 permissions:
   contents: write
